@@ -50,7 +50,7 @@ const faqs = [
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: { absolute: "ระบบ POS สำหรับร้านค้าและร้านอาหาร | CpiPOS เริ่ม 350 บาท/เดือน" },
+  title: { absolute: "ระบบ POS สำหรับร้านค้าและร้านอาหาร | CpiPOS" },
   description:
     "CpiPOS ระบบ POS สำหรับร้านค้า ร้านอาหาร คาเฟ่ และ SME จัดการขาย สินค้า สต๊อก และยอดขาย เริ่ม 350 บาท/เดือน มีทั้งรายเดือน รายปี และทดลองใช้ฟรี 7 วัน",
   keywords: [
