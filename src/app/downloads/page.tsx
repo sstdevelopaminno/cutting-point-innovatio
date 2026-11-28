@@ -21,10 +21,10 @@ const WINDOWS_WEB_POS_CURRENT_RELEASE = {
 } as const;
 
 const ANDROID_TABLET_RELEASE = {
-  version: "v1.0.27 QA · 2 จอ",
-  versionCode: 36,
-  fileName: "CpIPOS-Android-POS-1.0.27.apk",
-  url: "/downloads/apk/CpIPOS-Android-POS-1.0.27.apk",
+  version: "v1.0.28 QA · Security",
+  versionCode: 37,
+  fileName: "CpIPOS-Android-POS-1.0.28.apk",
+  url: "/downloads/apk/CpIPOS-Android-POS-1.0.28.apk",
 } as const;
 
 const ANDROID_TABLET_STABLE_1025 =
@@ -152,6 +152,7 @@ const VERIFIED_COMPANY_APK_PATHS = new Set([
   "/downloads/apk/CpIPOS-Native-Mobile-2.1.3.apk",
   "/downloads/apk/CpIPOS-Native-Mobile-2.1.2.apk",
   "/downloads/apk/CpIPOS-Native-Mobile-2.1.0.apk",
+  "/downloads/apk/CpIPOS-Android-POS-1.0.28.apk",
   "/downloads/apk/CpIPOS-Android-POS-1.0.27.apk",
   "/downloads/apk/CpIPOS-Android-POS-1.0.25.apk",
 ]);
@@ -296,6 +297,14 @@ export default async function DownloadsPage() {
               : "Android Mobile 2.1.4 QA is a test-only build, not fully accepted for live store use. Do not install it on your primary cashier device. Use Stable 2.1.0 below for production."}
         </div>
 
+        <div role="note" className="mx-auto mt-6 max-w-5xl rounded-2xl border border-amber-300/30 bg-amber-100/[0.07] p-5 text-sm leading-7 text-amber-100">
+          {lang === "th"
+            ? "Android Tablet 1.0.28 QA เป็น Signed APK สำหรับทดสอบการอัปเดตด้านความปลอดภัย ยังไม่ได้รับรองการใช้งานบนเครื่องขายจริงครบทุกขั้นตอน กรุณาซิงก์รายการ Offline ก่อนติดตั้งทับ และห้ามถอนการติดตั้งหรือล้างข้อมูลแอป"
+            : lang === "lo"
+              ? "Android Tablet 1.0.28 QA ເປັນ APK ທົດສອບຄວາມປອດໄພ. ກະລຸນາຊິງຂໍ້ມູນ Offline ກ່ອນອັບເດດ ແລະຢ່າຖອນການຕິດຕັ້ງ ຫຼືລຶບຂໍ້ມູນແອັບ."
+              : "Android Tablet 1.0.28 QA is a signed security test build; physical-device acceptance is not complete. Sync offline transactions before in-place installation. Do not uninstall or clear app data."}
+        </div>
+
         <section aria-labelledby="previous-versions" className="mx-auto mt-6 max-w-5xl rounded-3xl border border-slate-200/15 bg-white/[0.04] p-5 sm:p-6">
           <h2 id="previous-versions" className="text-lg font-extrabold text-white">
             {lang === "th" ? "ดาวน์โหลดเวอร์ชันก่อนหน้า" : lang === "lo" ? "ດາວໂຫຼດເວີຊັນກ່ອນໜ້າ" : "Previous versions"}
@@ -308,6 +317,9 @@ export default async function DownloadsPage() {
                 : "If you need an earlier version, select it from the download links below."}
           </p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            <a href="/downloads/apk/CpIPOS-Android-POS-1.0.27.apk" className="font-semibold text-sky-200 underline underline-offset-4">
+              Android Tablet 1.0.27 · Previous QA
+            </a>
             <a href={ANDROID_TABLET_STABLE_1025} className="font-semibold text-sky-200 underline underline-offset-4">
               Android Tablet 1.0.25 · Stable
             </a>
