@@ -32,7 +32,7 @@ const faqs = [
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "CpiPOS Laos | ລະບົບ POS ຮ້ານຄ້າ ຮ້ານອາຫານ ແລະ SME ໃນລາວ",
+  title: { absolute: "CpiPOS Laos | ລະບົບ POS ຮ້ານຄ້າ ແລະ ຮ້ານອາຫານ" },
   description:
     "CpiPOS ລະບົບ POS ສຳລັບຮ້ານຄ້າ ຄາເຟ ຮ້ານອາຫານ ແລະ SME ໃນລາວ. ເລີ່ມ 350 ບາດ/ເດືອນ ຫຼື 3,780 ບາດ/ປີ ພ້ອມຂໍລາຄາເປັນ LAK ແລະທົດລອງໃຊ້ 7 ມື້.",
   keywords: [
