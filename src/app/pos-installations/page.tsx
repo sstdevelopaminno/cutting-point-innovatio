@@ -5,7 +5,7 @@ import StructuredData from "@/components/StructuredData";
 const baseUrl = "https://www.cuttingpointinnovation.com";
 
 export const metadata: Metadata = {
-  title: "ผลงานติดตั้งระบบ POS และลงพื้นที่ร้านค้าจริง | CpiPOS",
+  title: { absolute: "ผลงานติดตั้งระบบ POS ร้านค้าจริง | CpiPOS" },
   description: "ชมเรื่องราวการลงพื้นที่ สาธิต และแนะนำการใช้งาน CpiPOS สำหรับร้านอาหาร คาเฟ่ และร้านค้าปลีก ทั้งแท็บเล็ต Android เครื่อง POS และอุปกรณ์หน้าร้าน",
   alternates: { canonical: "/pos-installations" },
   openGraph: {
