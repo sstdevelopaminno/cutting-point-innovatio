@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const page=readFileSync(new URL("../src/app/updates/page.tsx",import.meta.url),"utf8");
+const nav=readFileSync(new URL("../src/components/Navbar.tsx",import.meta.url),"utf8");
+assert.equal((nav.match(/href="\/updates"/g)||[]).length,2);
+assert.ok(nav.includes("onPointerEnter"));
+assert.ok(page.includes('from("public_platform_news")'));
+assert.ok(!page.includes('from("platform_news_posts")'));
+assert.ok(page.includes('cache: "no-store"'));
+assert.ok(!page.includes("dangerouslySetInnerHTML"));
+console.log("Public announcements contract passed");

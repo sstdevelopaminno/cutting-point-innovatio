@@ -65,6 +65,7 @@ export default function Navbar({
           servicesFieldGallery: "ภาพลงพื้นที่ CpiPOS",
           contactOverview: "ติดต่อเรา",
           contactArticles: "บทความ",
+          contactUpdates: "อัปเดตและแจ้งเตือน",
           menu: "เมนู",
           close: "ปิด",
           language: "ภาษา",
@@ -79,6 +80,7 @@ export default function Navbar({
             servicesFieldGallery: "ຮູບພາບລົງພື້ນທີ່ CpiPOS",
             contactOverview: "ຕິດຕໍ່ພວກເຮົາ",
             contactArticles: "ບົດຄວາມ",
+            contactUpdates: "ອັບເດດ ແລະ ແຈ້ງເຕືອນ",
             menu: "ເມນູ",
             close: "ປິດ",
             language: "ພາສາ",
@@ -92,6 +94,7 @@ export default function Navbar({
           servicesFieldGallery: "CpiPOS Field Photos",
           contactOverview: "Contact us",
           contactArticles: "Articles",
+          contactUpdates: "Updates & alerts",
           menu: "Menu",
           close: "Close",
           language: "Language",
@@ -302,15 +305,17 @@ export default function Navbar({
             }
             if (item.key === "contact") {
               return (
-                <div key={item.key} ref={contactMenuDesktopRef} className="relative">
+                <div key={item.key} ref={contactMenuDesktopRef} className="relative" onPointerEnter={event => { if (event.pointerType === "mouse") { setContactOpen(true); setFeaturesOpen(false); setServicesOpen(false); setPricingOpen(false); setSignupOpen(false); } }} onPointerLeave={event => { if (event.pointerType === "mouse" && !event.currentTarget.contains(document.activeElement)) setContactOpen(false); }}>
                   <button
                     type="button"
                     aria-haspopup="menu"
                     aria-expanded={contactOpen}
+                    aria-controls="company-contact-menu"
                     onClick={() => {
-                      setContactOpen((prev) => !prev);
+                      setContactOpen(true);
                       setFeaturesOpen(false);
                       setServicesOpen(false);
+                      setPricingOpen(false);
                       setSignupOpen(false);
                     }}
                     className={navLinkClass}
@@ -320,8 +325,9 @@ export default function Navbar({
                   </button>
                   {contactOpen ? (
                     <div
+                      id="company-contact-menu"
                       role="menu"
-                      className="absolute right-0 top-full mt-3 w-64 rounded-2xl border border-slate-200 bg-white p-2 text-slate-800 shadow-lg"
+                      className="absolute right-0 top-full w-64 rounded-2xl border border-slate-200 bg-white p-2 text-slate-800 shadow-lg"
                     >
                       <Link
                         role="menuitem"
@@ -330,6 +336,9 @@ export default function Navbar({
                         className="block rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
                       >
                         {t.contactOverview}
+                      </Link>
+                      <Link role="menuitem" href="/updates" onClick={() => setContactOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-sky-50 focus-visible:bg-sky-50">
+                        {t.contactUpdates}
                       </Link>
                       <Link
                         role="menuitem"
@@ -718,6 +727,8 @@ export default function Navbar({
 
                       <button
                         type="button"
+                        aria-expanded={mobileContactOpen}
+                        aria-controls="company-mobile-contact-menu"
                         onClick={() => setMobileContactOpen((prev) => !prev)}
                         className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-base font-semibold text-slate-900 transition hover:bg-slate-50"
                       >
@@ -725,7 +736,7 @@ export default function Navbar({
                         <ChevronDown className={`h-5 w-5 transition-transform ${mobileContactOpen ? "rotate-180" : ""}`} />
                       </button>
                       {mobileContactOpen ? (
-                        <div className="space-y-1 px-3 pb-2">
+                        <div id="company-mobile-contact-menu" className="space-y-1 px-3 pb-2">
                           <Link
                             href="/contact"
                             onClick={() => {
@@ -735,6 +746,9 @@ export default function Navbar({
                             className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
                           >
                             {t.contactOverview}
+                          </Link>
+                          <Link href="/updates" onClick={() => { setMobileMenuOpen(false); setMobileContactOpen(false); }} className="block rounded-xl px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-sky-50">
+                            {t.contactUpdates}
                           </Link>
                           <Link
                             href="/articles"
