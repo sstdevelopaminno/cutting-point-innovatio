@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { absolute: "ระบบ POS Android สำหรับร้านกาแฟ ร้านอาหาร และร้านค้า | CpiPOS" },
+  title: { absolute: "ระบบ POS Android สำหรับมือถือและแท็บเล็ต | CpiPOS" },
   description: "ใช้มือถือหรือแท็บเล็ต Android ทดลองระบบ POS สำหรับร้านกาแฟ ร้านอาหาร และร้านค้าปลีก จัดการขาย สินค้า สต๊อก และยอดขาย พร้อมทดลองใช้ฟรี 7 วัน",
   alternates: { canonical: "/pos-android" },
   openGraph: {
-    title: "ระบบ POS Android สำหรับร้านกาแฟ ร้านอาหาร และร้านค้า | CpiPOS",
+    title: "ระบบ POS Android สำหรับมือถือและแท็บเล็ต | CpiPOS",
     description: "ทดลอง CpiPOS บนมือถือและแท็บเล็ต Android ฟรี 7 วัน เริ่มจากอุปกรณ์ที่ร้านมีอยู่แล้ว",
     url: "/pos-android",
     type: "website",
