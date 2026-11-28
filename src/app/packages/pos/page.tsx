@@ -29,7 +29,7 @@ const faqs = [
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "ราคา CpiPOS รายเดือนเริ่ม 350 บาท | มีรายปีและ CUSTOM",
+  title: { absolute: "ราคาแพ็กเกจ CpiPOS เริ่ม 350 บาท/เดือน" },
   description:
     "ราคา CpiPOS มีทั้งรายเดือนและรายปี Starter 350 บาท/เดือน, Growth 550 บาท/เดือน, Business 1,500 บาท/เดือน พร้อมแพ็กเกจรายปีและ CUSTOM ทดลองใช้ 7 วันก่อนตัดสินใจ",
   keywords: [
