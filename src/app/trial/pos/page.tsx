@@ -9,7 +9,7 @@ const POS_LOGIN_URL = "https://pos.cuttingpointinnovation.com/";
 
 const copy = {
   th: {
-    title: "ทดลองใช้ฟรี CpiPOS ระบบ POS Android 7 วัน | CUTTING POINT INNOVATION",
+    title: "ทดลองใช้ระบบ POS ฟรี 7 วัน | CpiPOS",
     description: "ทดลอง CpiPOS ฟรี 7 วัน ระบบ POS และโปรแกรมขายหน้าร้านสำหรับ Android เหมาะกับร้านอาหาร คาเฟ่ ร้านค้าปลีก จัดการขาย สินค้า สต๊อก และยอดขาย",
     back: "กลับหน้าทดลองใช้งาน",
     eyebrow: "CpiPOS TRIAL",
