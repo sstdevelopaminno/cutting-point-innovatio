@@ -41,6 +41,8 @@ jobs:
         run: node scripts/verify-native-mobile-download.mjs
       - name: Signed QA 2.1.4 domain contract
         run: node scripts/verify-native-qa-214-download.mjs
+      - name: Public news privacy and navigation contract
+        run: node scripts/verify-public-news.mjs
       - name: Production build
         run: |
           set -euo pipefail
