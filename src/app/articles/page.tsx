@@ -75,7 +75,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title =
     locale === "en"
       ? "CpiPOS Guides: Android POS for Restaurants and Retail"
-      : "บทความระบบ POS: POS คืออะไร ร้านอาหาร ร้านค้า Android ราคา และทดลองใช้ฟรี";
+      : "คู่มือระบบ POS สำหรับร้านค้า";
   const description =
     locale === "en"
       ? "Practical CpiPOS guides covering Android POS, restaurant and café workflows, retail inventory, pricing and free trial planning."
@@ -83,7 +83,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(baseUrl),
-    title: { absolute: `${title} | CUTTING POINT INNOVATION` },
+    title: { absolute: `${title} | CpiPOS` },
     description,
     alternates: { canonical: "/articles" },
     openGraph: {

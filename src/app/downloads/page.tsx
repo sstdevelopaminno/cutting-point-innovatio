@@ -99,7 +99,7 @@ async function getVerifiedAndroidMobileRelease() {
 
 const copy = {
   th: {
-    title: "ดาวน์โหลด CpiPOS Mobile POS Android สำหรับมือถือและแท็บเล็ต | CUTTING POINT INNOVATION",
+    title: "ดาวน์โหลด CpiPOS สำหรับ Android และ Windows",
     description: "ดาวน์โหลด CpiPOS Mobile POS สำหรับมือถือและแท็บเล็ต Android พร้อมสมัครเปิดร้านและทดลองใช้ฟรี 7 วัน ใช้จัดการงานขาย สินค้า สต๊อก และรายงาน",
     heading: "ดาวน์โหลด CpiPOS Mobile POS",
     subtitle: "POS Android สำหรับมือถือและแท็บเล็ตที่ร้านมีอยู่แล้ว พร้อมใช้งานจริง",

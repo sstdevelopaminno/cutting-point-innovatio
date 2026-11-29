@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const title =
     locale === "th"
-      ? "ติดต่อ CpiPOS | โทร LINE OA Facebook | CUTTING POINT INNOVATION"
+      ? "ติดต่อทีม CpiPOS | โทร LINE และ Facebook"
       : "Contact CpiPOS | CUTTING POINT INNOVATION";
   const description =
     locale === "th"

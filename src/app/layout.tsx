@@ -19,7 +19,7 @@ const metadataByLocale: Record<
   }
 > = {
   th: {
-    title: "CpiPOS ระบบ POS Android สำหรับร้านอาหารและร้านค้า | CUTTING POINT INNOVATION",
+    title: "CpiPOS ระบบจัดการร้านค้า | Cutting Point Innovation",
     description:
       "CpiPOS โปรแกรมขายหน้าร้านและระบบ POS สำหรับ Android เหมาะกับร้านอาหาร คาเฟ่ ร้านค้าปลีก และร้านค้าทั่วไป จัดการขาย สินค้า สต๊อก และยอดขาย พร้อมทดลองใช้ฟรี 7 วัน",
     ogLocale: "th_TH",

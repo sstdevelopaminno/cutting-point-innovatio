@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getRequestedLocale();
   return {
-    title: titles[lang],
+    title: { absolute: titles[lang] },
     description: "สมัครเปิดร้าน CpIPOS เลือกแพ็กเกจ โหมดขายและทดลองใช้งาน 7 วันหลัง IT อนุมัติ",
     alternates: { canonical: "/register-store" },
     robots: { index: true, follow: true },
