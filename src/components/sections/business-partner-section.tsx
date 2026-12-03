@@ -13,13 +13,14 @@ type BusinessPartnerSectionProps = {
 
 type LogoPanelProps = {
   label: string;
+  companyLockup?: boolean;
   logoSrc?: string;
   placeholder?: string;
   side: "left" | "right";
   isVisible: boolean;
 };
 
-function LogoPanel({ label, logoSrc, placeholder, side, isVisible }: LogoPanelProps) {
+function LogoPanel({ label, companyLockup, logoSrc, placeholder, side, isVisible }: LogoPanelProps) {
   const startClass = side === "left" ? "-translate-x-10" : "translate-x-10";
 
   return (
@@ -30,7 +31,15 @@ function LogoPanel({ label, logoSrc, placeholder, side, isVisible }: LogoPanelPr
       style={{ transitionDelay: "620ms" }}
     >
       <div className="absolute inset-0 -z-10 rounded-[24px] bg-[radial-gradient(circle_at_50%_8%,rgba(255,255,255,0.96),rgba(239,248,255,0.32)_58%,rgba(255,255,255,0.62))]" />
-      {logoSrc ? (
+      {companyLockup ? (
+        <div className={`business-partner-logo-spin flex h-24 w-full items-center justify-center gap-2 md:h-32 md:gap-3 ${isVisible ? "is-visible" : ""}`} style={{ animationDelay: "880ms" }}>
+          <Image src="/brand/logo-icon.png" alt="" width={80} height={80} className="h-12 w-12 shrink-0 object-contain sm:h-16 sm:w-16" />
+          <div className="min-w-0 text-left text-slate-950">
+            <p lang="th" className="text-sm font-bold leading-snug sm:text-lg">บริษัท คัตติ้ง พอยท์ อินโนเวชั่น จำกัด</p>
+            <p lang="en" className="mt-1 text-[10px] font-semibold leading-snug sm:text-xs">CUTTING POINT INNOVATION CO., LTD.</p>
+          </div>
+        </div>
+      ) : logoSrc ? (
         <div
           className={`business-partner-logo-spin relative h-24 w-full md:h-32 ${isVisible ? "is-visible" : ""}`}
           style={{ animationDelay: "880ms" }}
@@ -128,7 +137,7 @@ export default function BusinessPartnerSection({
         </div>
 
         <div className="relative mt-8 grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-7">
-          <LogoPanel label="CUTTING POINT INNOVATION" logoSrc={companyLogoSrc} side="left" isVisible={isVisible} />
+          <LogoPanel label="CUTTING POINT INNOVATION" companyLockup logoSrc={companyLogoSrc} side="left" isVisible={isVisible} />
           <HandshakeMark isVisible={isVisible} />
           <LogoPanel label={partnerName} logoSrc={partnerLogoSrc} placeholder={`${partnerName} LOGO`} side="right" isVisible={isVisible} />
         </div>
