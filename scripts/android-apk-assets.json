@@ -27,6 +27,14 @@
       "releaseAssetId": 723391061
     },
     {
+      "fileName": "CpIPOS-Android-POS-1.0.29.apk",
+      "url": "https://github.com/sstdevelopaminno/CpIPOS/releases/download/android-runtime-modern-1.0.29-thermal-qa1/CpIPOS-Android-POS-1.0.29.apk",
+      "sha256": "78c30c9ad53491876f909edf4901dd884f83dbb6277f96f12ef75675dbe50c58",
+      "size": 6602606,
+      "channel": "qa-tablet",
+      "releaseAssetId": 835664367
+    },
+    {
       "fileName": "CpIPOS-Android-POS-1.0.27.apk",
       "url": "https://github.com/sstdevelopaminno/CpIPOS/releases/download/android-runtime-modern-1.0.27-dual-screen-qa2/CpIPOS-Android-POS-1.0.27.apk",
       "sha256": "3385e0f5c93396c07fe2dc59686a6a2693296eee9e872484b96667bf522564e3",

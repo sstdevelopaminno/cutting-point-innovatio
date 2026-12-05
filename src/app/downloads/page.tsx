@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getRequestedLocale } from "@/lib/locale";
 import { DownloadPlatformSwitcher } from "@/components/downloads/DownloadPlatformSwitcher";
+import apkManifest from "../../../scripts/android-apk-assets.json";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.cuttingpointinnovation.com";
 const WINDOWS_FINAL_RELEASE = {
@@ -20,12 +21,29 @@ const WINDOWS_WEB_POS_CURRENT_RELEASE = {
   url: "https://github.com/sstdevelopaminno/CpIPOS/releases/download/windows-webpos-v0.2.5-width-qa1/CpIPOS-WindowsWebPOS-Setup.exe",
 } as const;
 
-const ANDROID_TABLET_RELEASE = {
+const ANDROID_TABLET_PREVIOUS_QA = {
   version: "v1.0.27 QA · 2 จอ",
   versionCode: 36,
   fileName: "CpIPOS-Android-POS-1.0.27.apk",
   url: "/downloads/apk/CpIPOS-Android-POS-1.0.27.apk",
 } as const;
+
+// The new card is enabled only after a verified release asset has been pinned.
+// The existing prebuild stages and verifies every manifest entry before serving it.
+const ANDROID_TABLET_THERMAL_QA = {
+  version: "v1.0.29 QA · 2 จอ",
+  versionCode: 38,
+  fileName: "CpIPOS-Android-POS-1.0.29.apk",
+  url: "/downloads/apk/CpIPOS-Android-POS-1.0.29.apk",
+} as const;
+const thermalAssetPinned = apkManifest.assets.some((asset) =>
+  asset.fileName === ANDROID_TABLET_THERMAL_QA.fileName &&
+  asset.channel === "qa-tablet" &&
+  asset.url === "https://github.com/sstdevelopaminno/CpIPOS/releases/download/android-runtime-modern-1.0.29-thermal-qa1/CpIPOS-Android-POS-1.0.29.apk" &&
+  /^[a-f0-9]{64}$/.test(asset.sha256) &&
+  Number.isSafeInteger(asset.releaseAssetId) && asset.releaseAssetId > 0
+);
+const ANDROID_TABLET_RELEASE = thermalAssetPinned ? ANDROID_TABLET_THERMAL_QA : ANDROID_TABLET_PREVIOUS_QA;
 
 const ANDROID_TABLET_STABLE_1025 =
   "/downloads/apk/CpIPOS-Android-POS-1.0.25.apk";
@@ -148,6 +166,7 @@ const copy = {
 type Lang = keyof typeof copy;
 
 const VERIFIED_COMPANY_APK_PATHS = new Set([
+  ...(thermalAssetPinned ? [ANDROID_TABLET_THERMAL_QA.url] : []),
   "/downloads/apk/CpIPOS-Native-Mobile-2.1.4.apk",
   "/downloads/apk/CpIPOS-Native-Mobile-2.1.3.apk",
   "/downloads/apk/CpIPOS-Native-Mobile-2.1.2.apk",
@@ -265,7 +284,7 @@ export default async function DownloadsPage() {
                 : "For Android tablets and large-screen POS terminals",
             version: ANDROID_TABLET_RELEASE.version,
             fileName: ANDROID_TABLET_RELEASE.fileName,
-            buttonLabel: lang === "th" ? "ดาวน์โหลด Android Tablet" : lang === "lo" ? "ດາວໂຫຼດສຳລັບແທັບເລັດ" : "Download for Tablet",
+            buttonLabel: lang === "th" ? "ดาวน์โหลด Android Tablet (QA)" : lang === "lo" ? "ດາວໂຫຼດສຳລັບແທັບເລັດ (QA)" : "Download for Tablet (QA)",
             noLinkLabel: item.noLink,
             href: androidTabletUrl,
           }}
@@ -296,6 +315,16 @@ export default async function DownloadsPage() {
               : "Android Mobile 2.1.4 QA is a test-only build, not fully accepted for live store use. Do not install it on your primary cashier device. Use Stable 2.1.0 below for production."}
         </div>
 
+        {thermalAssetPinned && (
+          <div role="note" className="mx-auto mt-4 max-w-5xl rounded-2xl border border-amber-300/30 bg-amber-100/[0.07] p-5 text-sm leading-7 text-amber-100">
+            {lang === "th"
+              ? "Android Tablet 1.0.29 QA สำหรับทดสอบการจัดกึ่งกลางกระดาษ 80 mm และตัดกระดาษบนเครื่องที่รองรับ ภายใต้การดูแลของฝ่ายสนับสนุนเท่านั้น ยังไม่ผ่านการตรวจรับเครื่องจริง ให้ติดตั้งทับแอปเดิมโดยไม่ถอนแอป หลังตรวจรายการขายค้าง สำหรับการใช้งานทั่วไปให้เลือก Stable 1.0.25"
+              : lang === "lo"
+                ? "Android Tablet 1.0.29 QA ສຳລັບທົດສອບການພິມ 80 mm ແລະຕັດເຈ້ຍ ໂດຍຝ່າຍຊ່ວຍເຫຼືອ. ຍັງບໍ່ຜ່ານການກວດຮັບອຸປະກອນຈິງ. ໃຫ້ໃຊ້ Stable 1.0.25 ສຳລັບການໃຊ້ງານທົ່ວໄປ"
+                : "Android Tablet 1.0.29 QA is a support-supervised 80 mm centering and cutter pilot only. Physical acceptance is pending. Resolve pending sales before installing over the existing app; do not uninstall. Use Stable 1.0.25 for general use."}
+          </div>
+        )}
+
         <section aria-labelledby="previous-versions" className="mx-auto mt-6 max-w-5xl rounded-3xl border border-slate-200/15 bg-white/[0.04] p-5 sm:p-6">
           <h2 id="previous-versions" className="text-lg font-extrabold text-white">
             {lang === "th" ? "ดาวน์โหลดเวอร์ชันก่อนหน้า" : lang === "lo" ? "ດາວໂຫຼດເວີຊັນກ່ອນໜ້າ" : "Previous versions"}
@@ -308,6 +337,11 @@ export default async function DownloadsPage() {
                 : "If you need an earlier version, select it from the download links below."}
           </p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            {thermalAssetPinned && (
+              <a href={ANDROID_TABLET_PREVIOUS_QA.url} className="font-semibold text-sky-200 underline underline-offset-4">
+                Android Tablet 1.0.27 · Previous QA
+              </a>
+            )}
             <a href={ANDROID_TABLET_STABLE_1025} className="font-semibold text-sky-200 underline underline-offset-4">
               Android Tablet 1.0.25 · Stable
             </a>
