@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const manifest=JSON.parse(await readFile(new URL("./android-apk-assets.json",import.meta.url),"utf8"));
+const asset=manifest.assets.find(x=>x.fileName==="CpIPOS-Android-POS-1.0.31.apk");
+assert.deepEqual(asset,{"fileName":"CpIPOS-Android-POS-1.0.31.apk","url":"https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/fe513451ddde41bb89c88d74e4beed49e05df7be/distribution/android/CpIPOS-Android-POS-1.0.31.apk","sha256":"432afd1badb329cec329f2d5038f6f5d9fde33253de262cd4175099aba63148b","size":6605705,"channel":"qa-tablet","source":"verified-git","sourceCommit":"fe513451ddde41bb89c88d74e4beed49e05df7be","artifactId":15978763293});
+assert(manifest.assets.some(x=>x.fileName==="CpIPOS-Android-POS-1.0.25.apk"&&x.channel==="stable-tablet"));
+assert(manifest.assets.some(x=>x.fileName==="CpIPOS-Android-POS-1.0.30.apk"&&x.channel==="qa-tablet"));
+const page=await readFile(new URL("../src/app/downloads/page.tsx",import.meta.url),"utf8");
+assert(page.includes("framedAssetPinned ? ANDROID_TABLET_FRAMED_QA"));
+assert(page.includes("Physical acceptance is pending"));
+console.log("Verified 1.0.31 QA immutable source and stable retention");

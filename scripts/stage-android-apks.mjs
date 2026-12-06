@@ -17,8 +17,18 @@ function validate(asset) {
   if (!/^CpIPOS-[A-Za-z0-9.-]+\.apk$/.test(fileName) ||
       !/^[0-9a-f]{64}$/.test(sha256) ||
       !Number.isSafeInteger(size) || size < 1_000_000 || size > 30_000_000 ||
-      !Number.isSafeInteger(releaseAssetId) || releaseAssetId <= 0) {
+      (asset.source !== "verified-git" && (!Number.isSafeInteger(releaseAssetId) || releaseAssetId <= 0))) {
     throw new Error("Invalid pinned APK metadata: " + fileName);
+  }
+  // Only the independently verified signed QA artifact may use this immutable Git source.
+  // Do not expand this exception to unpinned URLs or mutable branches.
+  if (asset.source === "verified-git") {
+    if (fileName !== "CpIPOS-Android-POS-1.0.31.apk" || asset.channel !== "qa-tablet" ||
+        asset.sourceCommit !== "fe513451ddde41bb89c88d74e4beed49e05df7be" || asset.artifactId !== 15978763293 ||
+        url !== "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/fe513451ddde41bb89c88d74e4beed49e05df7be/distribution/android/CpIPOS-Android-POS-1.0.31.apk" || sha256 !== "432afd1badb329cec329f2d5038f6f5d9fde33253de262cd4175099aba63148b" || size !== 6605705) {
+      throw new Error("Unapproved verified Git installer");
+    }
+    return;
   }
   const from = new URL(url);
   if (from.protocol !== "https:" || from.hostname !== "github.com" ||
@@ -52,7 +62,7 @@ async function stage(asset) {
   const apiUrl = "https://api.github.com/repos/sstdevelopaminno/CpIPOS/releases/assets/" + asset.releaseAssetId;
   // Prefer GitHub's release-asset API: browser_download_url can return 504
   // from some build networks even though the public asset itself exists.
-  const sources = [apiUrl, asset.url];
+  const sources = asset.source === "verified-git" ? [asset.url] : [apiUrl, asset.url];
   let failure;
   for (const source of sources) {
     for (let attempt = 1; attempt <= 3; attempt++) {
@@ -79,11 +89,11 @@ async function stage(asset) {
           throw new Error("APK hash or size mismatch (fail closed): " + asset.fileName);
         }
         await rename(temp, target);
-        console.log("[APK CDN] Verified and staged " + asset.fileName + " (" + asset.size + " bytes) via " + (source === apiUrl ? "GitHub API" : "GitHub Releases"));
+        console.log("[APK CDN] Verified and staged " + asset.fileName + " (" + asset.size + " bytes) via " + (source === apiUrl ? "GitHub API" : asset.source === "verified-git" ? "pinned verified Git" : "GitHub Releases"));
         return;
       } catch (error) {
         failure = error;
-        console.error("[APK CDN] Attempt " + attempt + " via " + (source === apiUrl ? "GitHub API" : "GitHub Releases") + " failed for " + asset.fileName + ": " + error.message);
+        console.error("[APK CDN] Attempt " + attempt + " via " + (source === apiUrl ? "GitHub API" : asset.source === "verified-git" ? "pinned verified Git" : "GitHub Releases") + " failed for " + asset.fileName + ": " + error.message);
         if (attempt < 3) await new Promise((resolve) => setTimeout(resolve, attempt * 1500));
       } finally {
         await rm(temp, { force: true });

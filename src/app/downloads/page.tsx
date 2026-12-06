@@ -56,7 +56,19 @@ const cutterAssetPinned = apkManifest.assets.some((asset) =>
   asset.sha256 === "c373d9c88d40866c7203d30e14c0430adc5dd381b34ce532f6135f9dbf921376" &&
   asset.size === 6604335 && asset.releaseAssetId === 836228499
 );
-const ANDROID_TABLET_RELEASE = cutterAssetPinned ? ANDROID_TABLET_CUTTER_QA : thermalAssetPinned ? ANDROID_TABLET_THERMAL_QA : ANDROID_TABLET_PREVIOUS_QA;
+const ANDROID_TABLET_FRAMED_QA = {
+  version: "v1.0.31 QA · 2 จอ",
+  versionCode: 40,
+  fileName: "CpIPOS-Android-POS-1.0.31.apk",
+  url: "/downloads/apk/CpIPOS-Android-POS-1.0.31.apk",
+} as const;
+const framedAssetPinned = apkManifest.assets.some((asset) =>
+  asset.fileName === ANDROID_TABLET_FRAMED_QA.fileName && asset.channel === "qa-tablet" &&
+  "source" in asset && asset.source === "verified-git" &&
+  asset.url === "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/fe513451ddde41bb89c88d74e4beed49e05df7be/distribution/android/CpIPOS-Android-POS-1.0.31.apk" &&
+  asset.sha256 === "432afd1badb329cec329f2d5038f6f5d9fde33253de262cd4175099aba63148b" && asset.size === 6605705
+);
+const ANDROID_TABLET_RELEASE = framedAssetPinned ? ANDROID_TABLET_FRAMED_QA : cutterAssetPinned ? ANDROID_TABLET_CUTTER_QA : thermalAssetPinned ? ANDROID_TABLET_THERMAL_QA : ANDROID_TABLET_PREVIOUS_QA;
 
 const ANDROID_TABLET_STABLE_1025 =
   "/downloads/apk/CpIPOS-Android-POS-1.0.25.apk";
@@ -179,6 +191,7 @@ const copy = {
 type Lang = keyof typeof copy;
 
 const VERIFIED_COMPANY_APK_PATHS = new Set([
+  ...(framedAssetPinned ? [ANDROID_TABLET_FRAMED_QA.url] : []),
   ...(cutterAssetPinned ? [ANDROID_TABLET_CUTTER_QA.url] : []),
   ...(thermalAssetPinned ? [ANDROID_TABLET_THERMAL_QA.url] : []),
   "/downloads/apk/CpIPOS-Native-Mobile-2.1.4.apk",
@@ -329,13 +342,13 @@ export default async function DownloadsPage() {
               : "Android Mobile 2.1.4 QA is a test-only build, not fully accepted for live store use. Do not install it on your primary cashier device. Use Stable 2.1.0 below for production."}
         </div>
 
-        {(cutterAssetPinned || thermalAssetPinned) && (
+        {(framedAssetPinned || cutterAssetPinned || thermalAssetPinned) && (
           <div role="note" className="mx-auto mt-4 max-w-5xl rounded-2xl border border-amber-300/30 bg-amber-100/[0.07] p-5 text-sm leading-7 text-amber-100">
             {lang === "th"
-              ? `Android Tablet ${cutterAssetPinned ? "1.0.30" : "1.0.29"} QA สำหรับทดสอบการจัดกึ่งกลางกระดาษ 80 mm และตัดกระดาษบนเครื่องที่รองรับ ภายใต้การดูแลของฝ่ายสนับสนุนเท่านั้น ยังไม่ผ่านการตรวจรับเครื่องจริง ให้ติดตั้งทับแอปเดิมโดยไม่ถอนแอป หลังตรวจรายการขายค้าง สำหรับการใช้งานทั่วไปให้เลือก Stable 1.0.25`
+              ? `Android Tablet ${framedAssetPinned ? "1.0.31" : cutterAssetPinned ? "1.0.30" : "1.0.29"} QA สำหรับทดสอบการพิมพ์ภาษาลาวบน Bluetooth 80 mm และตัดกระดาษบนเครื่องที่รองรับ ภายใต้การดูแลของฝ่ายสนับสนุนเท่านั้น ยังไม่ผ่านการตรวจรับเครื่องจริง ให้ติดตั้งทับแอปเดิมโดยไม่ถอนแอป หลังตรวจรายการขายค้าง สำหรับการใช้งานทั่วไปให้เลือก Stable 1.0.25`
               : lang === "lo"
-                ? `Android Tablet ${cutterAssetPinned ? "1.0.30" : "1.0.29"} QA ສຳລັບທົດສອບການພິມ 80 mm ແລະຕັດເຈ້ຍ ໂດຍຝ່າຍຊ່ວຍເຫຼືອ. ຍັງບໍ່ຜ່ານການກວດຮັບອຸປະກອນຈິງ. ໃຫ້ໃຊ້ Stable 1.0.25 ສຳລັບການໃຊ້ງານທົ່ວໄປ`
-                : `Android Tablet ${cutterAssetPinned ? "1.0.30" : "1.0.29"} QA is a support-supervised 80 mm centering and cutter pilot only. Physical acceptance is pending. Resolve pending sales before installing over the existing app; do not uninstall. Use Stable 1.0.25 for general use.`}
+                ? `Android Tablet ${framedAssetPinned ? "1.0.31" : cutterAssetPinned ? "1.0.30" : "1.0.29"} QA ສຳລັບທົດສອບການພິມ 80 mm ແລະຕັດເຈ້ຍ ໂດຍຝ່າຍຊ່ວຍເຫຼືອ. ຍັງບໍ່ຜ່ານການກວດຮັບອຸປະກອນຈິງ. ໃຫ້ໃຊ້ Stable 1.0.25 ສຳລັບການໃຊ້ງານທົ່ວໄປ`
+                : `Android Tablet ${framedAssetPinned ? "1.0.31" : cutterAssetPinned ? "1.0.30" : "1.0.29"} QA is a support-supervised 80 mm Bluetooth Lao raster and cutter pilot only. Physical acceptance is pending. Resolve pending sales before installing over the existing app; do not uninstall. Use Stable 1.0.25 for general use.`}
           </div>
         )}
 
@@ -351,6 +364,11 @@ export default async function DownloadsPage() {
                 : "If you need an earlier version, select it from the download links below."}
           </p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            {framedAssetPinned && cutterAssetPinned && (
+              <a href={ANDROID_TABLET_CUTTER_QA.url} className="font-semibold text-sky-200 underline underline-offset-4">
+                Android Tablet 1.0.30 · Previous QA
+              </a>
+            )}
             {cutterAssetPinned && thermalAssetPinned && (
               <a href={ANDROID_TABLET_THERMAL_QA.url} className="font-semibold text-sky-200 underline underline-offset-4">
                 Android Tablet 1.0.29 · Previous QA
