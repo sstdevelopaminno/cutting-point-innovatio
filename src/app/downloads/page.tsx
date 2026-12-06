@@ -41,7 +41,7 @@ const thermalAssetPinned = apkManifest.assets.some((asset) =>
   asset.channel === "qa-tablet" &&
   asset.url === "https://github.com/sstdevelopaminno/CpIPOS/releases/download/android-runtime-modern-1.0.29-thermal-qa1/CpIPOS-Android-POS-1.0.29.apk" &&
   /^[a-f0-9]{64}$/.test(asset.sha256) &&
-  Number.isSafeInteger(asset.releaseAssetId) && asset.releaseAssetId > 0
+  typeof asset.releaseAssetId === "number" && Number.isSafeInteger(asset.releaseAssetId) && asset.releaseAssetId > 0
 );
 const ANDROID_TABLET_CUTTER_QA = {
   version: "v1.0.30 QA · 2 จอ",
