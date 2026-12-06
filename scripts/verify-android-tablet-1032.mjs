@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const manifest=JSON.parse(await readFile(new URL("./android-apk-assets.json",import.meta.url),"utf8"));
+assert.deepEqual(manifest.assets.find(x=>x.fileName==="CpIPOS-Android-POS-1.0.32.apk"),{"fileName":"CpIPOS-Android-POS-1.0.32.apk","url":"https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/8cf519ab1784eafac24743f250469580aff463ab/distribution/android/CpIPOS-Android-POS-1.0.32.apk","sha256":"dc1471141fb050622d580792026486e976db283e1fc42992b10f71ec9c98b0b2","size":6606575,"channel":"qa-tablet","source":"verified-git","sourceCommit":"8cf519ab1784eafac24743f250469580aff463ab","artifactId":15985353152});
+assert.equal(manifest.assets.filter(x=>x.fileName==="CpIPOS-Android-POS-1.0.32.apk").length,1);
+assert(manifest.assets.some(x=>x.fileName==="CpIPOS-Android-POS-1.0.25.apk"&&x.channel==="stable-tablet"));
+assert(manifest.assets.some(x=>x.fileName==="CpIPOS-Android-POS-1.0.31.apk"&&x.channel==="qa-tablet"));
+const page=await readFile(new URL("../src/app/downloads/page.tsx",import.meta.url),"utf8");
+assert(page.includes("glprinterAssetPinned ? ANDROID_TABLET_GLPRINTER_QA : framedAssetPinned"));
+assert(page.includes("Physical acceptance is pending"));
+assert(page.includes("support-supervised GLPrinter"));
+console.log("Verified 1.0.32 QA immutable source, warnings and stable retention");

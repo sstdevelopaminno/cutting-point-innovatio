@@ -43,6 +43,8 @@ jobs:
         run: node scripts/verify-native-qa-214-download.mjs
       - name: Signed Android Tablet 1.0.31 immutable CDN contract
         run: node scripts/verify-android-tablet-1031.mjs
+      - name: Signed Android Tablet 1.0.32 immutable CDN contract
+        run: node scripts/verify-android-tablet-1032.mjs
       - name: Public news privacy and navigation contract
         run: node scripts/verify-public-news.mjs
       - name: Production build
