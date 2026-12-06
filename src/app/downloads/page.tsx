@@ -68,7 +68,20 @@ const framedAssetPinned = apkManifest.assets.some((asset) =>
   asset.url === "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/fe513451ddde41bb89c88d74e4beed49e05df7be/distribution/android/CpIPOS-Android-POS-1.0.31.apk" &&
   asset.sha256 === "432afd1badb329cec329f2d5038f6f5d9fde33253de262cd4175099aba63148b" && asset.size === 6605705
 );
-const ANDROID_TABLET_RELEASE = framedAssetPinned ? ANDROID_TABLET_FRAMED_QA : cutterAssetPinned ? ANDROID_TABLET_CUTTER_QA : thermalAssetPinned ? ANDROID_TABLET_THERMAL_QA : ANDROID_TABLET_PREVIOUS_QA;
+const ANDROID_TABLET_GLPRINTER_QA = {
+  version: "v1.0.32 QA · GLPrinter",
+  versionCode: 41,
+  fileName: "CpIPOS-Android-POS-1.0.32.apk",
+  url: "/downloads/apk/CpIPOS-Android-POS-1.0.32.apk",
+} as const;
+const glprinterAssetPinned = apkManifest.assets.some((asset) =>
+  asset.fileName === ANDROID_TABLET_GLPRINTER_QA.fileName && asset.channel === "qa-tablet" &&
+  "source" in asset && asset.source === "verified-git" &&
+  asset.sourceCommit === "8cf519ab1784eafac24743f250469580aff463ab" && asset.artifactId === 15985353152 &&
+  asset.url === "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/8cf519ab1784eafac24743f250469580aff463ab/distribution/android/CpIPOS-Android-POS-1.0.32.apk" &&
+  asset.sha256 === "dc1471141fb050622d580792026486e976db283e1fc42992b10f71ec9c98b0b2" && asset.size === 6606575
+);
+const ANDROID_TABLET_RELEASE = glprinterAssetPinned ? ANDROID_TABLET_GLPRINTER_QA : framedAssetPinned ? ANDROID_TABLET_FRAMED_QA : cutterAssetPinned ? ANDROID_TABLET_CUTTER_QA : thermalAssetPinned ? ANDROID_TABLET_THERMAL_QA : ANDROID_TABLET_PREVIOUS_QA;
 
 const ANDROID_TABLET_STABLE_1025 =
   "/downloads/apk/CpIPOS-Android-POS-1.0.25.apk";
@@ -191,6 +204,7 @@ const copy = {
 type Lang = keyof typeof copy;
 
 const VERIFIED_COMPANY_APK_PATHS = new Set([
+  ...(glprinterAssetPinned ? [ANDROID_TABLET_GLPRINTER_QA.url] : []),
   ...(framedAssetPinned ? [ANDROID_TABLET_FRAMED_QA.url] : []),
   ...(cutterAssetPinned ? [ANDROID_TABLET_CUTTER_QA.url] : []),
   ...(thermalAssetPinned ? [ANDROID_TABLET_THERMAL_QA.url] : []),
@@ -342,7 +356,16 @@ export default async function DownloadsPage() {
               : "Android Mobile 2.1.4 QA is a test-only build, not fully accepted for live store use. Do not install it on your primary cashier device. Use Stable 2.1.0 below for production."}
         </div>
 
-        {(framedAssetPinned || cutterAssetPinned || thermalAssetPinned) && (
+        {glprinterAssetPinned && (
+          <div role="note" className="mx-auto mt-4 max-w-5xl rounded-2xl border border-amber-300/30 bg-amber-100/[0.07] p-5 text-sm leading-7 text-amber-100">
+            {lang === "th"
+              ? "Android Tablet 1.0.32 QA สำหรับตรวจรับ GLPrinter Bluetooth 80 mm: หัวใบเสร็จ เส้นส่วนเกิน การเลื่อนกระดาษ และตัดกระดาษ ภายใต้การดูแลของฝ่ายสนับสนุนเท่านั้น ยังไม่ผ่านการตรวจรับเครื่องจริง ให้ปิดรายการขายค้างก่อนติดตั้งทับ ห้ามถอนแอปหรือล้างข้อมูล สำหรับใช้งานทั่วไปเลือก Stable 1.0.25"
+              : lang === "lo"
+                ? "Android Tablet 1.0.32 QA ສຳລັບທົດສອບ GLPrinter Bluetooth 80 mm ໂດຍຝ່າຍຊ່ວຍເຫຼືອ. ຍັງບໍ່ຜ່ານການກວດຮັບອຸປະກອນຈິງ. ຢ່າຖອນແອັບ ຫຼື ລ້າງຂໍ້ມູນ. ໃຊ້ Stable 1.0.25 ສຳລັບການໃຊ້ງານທົ່ວໄປ"
+                : "Android Tablet 1.0.32 QA is for support-supervised GLPrinter 80 mm Bluetooth header, raster, feed and cutter testing only. Physical acceptance is pending. Finish pending sales before updating; do not uninstall or clear data. Use Stable 1.0.25 for general use."}
+          </div>
+        )}
+        {!glprinterAssetPinned && (framedAssetPinned || cutterAssetPinned || thermalAssetPinned) && (
           <div role="note" className="mx-auto mt-4 max-w-5xl rounded-2xl border border-amber-300/30 bg-amber-100/[0.07] p-5 text-sm leading-7 text-amber-100">
             {lang === "th"
               ? `Android Tablet ${framedAssetPinned ? "1.0.31" : cutterAssetPinned ? "1.0.30" : "1.0.29"} QA สำหรับทดสอบการพิมพ์ภาษาลาวบน Bluetooth 80 mm และตัดกระดาษบนเครื่องที่รองรับ ภายใต้การดูแลของฝ่ายสนับสนุนเท่านั้น ยังไม่ผ่านการตรวจรับเครื่องจริง ให้ติดตั้งทับแอปเดิมโดยไม่ถอนแอป หลังตรวจรายการขายค้าง สำหรับการใช้งานทั่วไปให้เลือก Stable 1.0.25`
@@ -364,6 +387,11 @@ export default async function DownloadsPage() {
                 : "If you need an earlier version, select it from the download links below."}
           </p>
           <div className="mt-3 flex flex-wrap gap-4 text-sm">
+            {glprinterAssetPinned && framedAssetPinned && (
+              <a href={ANDROID_TABLET_FRAMED_QA.url} className="font-semibold text-sky-200 underline underline-offset-4">
+                Android Tablet 1.0.31 · Previous QA
+              </a>
+            )}
             {framedAssetPinned && cutterAssetPinned && (
               <a href={ANDROID_TABLET_CUTTER_QA.url} className="font-semibold text-sky-200 underline underline-offset-4">
                 Android Tablet 1.0.30 · Previous QA
