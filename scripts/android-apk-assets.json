@@ -3,6 +3,16 @@
   "description": "Immutable public Android installer assets. Downloaded and SHA-256 verified at build time; files hosted by company website CDN.",
   "assets": [
     {
+      "fileName": "CpIPOS-Android-POS-1.0.31.apk",
+      "url": "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/fe513451ddde41bb89c88d74e4beed49e05df7be/distribution/android/CpIPOS-Android-POS-1.0.31.apk",
+      "sha256": "432afd1badb329cec329f2d5038f6f5d9fde33253de262cd4175099aba63148b",
+      "size": 6605705,
+      "channel": "qa-tablet",
+      "source": "verified-git",
+      "sourceCommit": "fe513451ddde41bb89c88d74e4beed49e05df7be",
+      "artifactId": 15978763293
+    },
+    {
       "fileName": "CpIPOS-Native-Mobile-2.1.4.apk",
       "url": "https://github.com/sstdevelopaminno/CpIPOS/releases/download/native-mobile-v2.1.4-qa/CpIPOS-Native-Mobile-2.1.4.apk",
       "sha256": "5c59d0192c0ab65e46cd54cf001c1293472528fce9ee993e01fb372b271017a8",
