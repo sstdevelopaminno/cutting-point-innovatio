@@ -6,7 +6,7 @@ const { outputText } = ts.transpileModule(source, { compilerOptions: { module: t
 const { firstTouchAttribution: first, captureFirstTouchAttribution: capture } = await import("data:text/javascript;base64," + Buffer.from(outputText).toString("base64"));
 const facebook = { utm_source: "facebook", utm_medium: "organic_social", utm_campaign: "dec2026" };
 const line = { utm_source: "line_oa", utm_campaign: "trial" };
-for (const utm_source of ["seo", "website", "company_website", "SEO"]) {
+for (const utm_source of ["seo", "website", "company_website", "laos_landing", "SEO"]) {
   assert.deepEqual(first({}, { utm_source }), {});
   assert.deepEqual(first(facebook, { utm_source }), facebook);
   assert.deepEqual(first({ utm_source }, line), line);
