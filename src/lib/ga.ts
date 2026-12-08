@@ -13,7 +13,7 @@ export function trackGaEvent(eventName: string, params?: GaEventParams) {
 }
 
 const attributionKey = "cpinno_marketing_attribution";
-const internalSources = new Set(["seo", "website", "company_website"]);
+const internalSources = new Set(["seo", "website", "company_website", "laos_landing"]);
 let inMemoryAttribution: Record<string, string> = {};
 const attributionParams = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 export function sanitizeAttribution(input: unknown): Record<string, string> {
