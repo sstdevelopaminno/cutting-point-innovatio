@@ -9,8 +9,9 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "stage:apks": "node scripts/stage-android-apks.mjs",
-    "prebuild": "npm run stage:apks",
-    "verify:apks": "node scripts/verify-staged-android-apks.mjs"
+    "prebuild": "npm run test:attribution && npm run stage:apks",
+    "verify:apks": "node scripts/verify-staged-android-apks.mjs",
+    "test:attribution": "node scripts/test-attribution.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

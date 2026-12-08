@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./register-store.module.css";
-import { trackGaEvent } from "@/lib/ga";
+import { captureFirstTouchAttribution, trackGaEvent } from "@/lib/ga";
 
 type Package = { id: string; code: string; name: string; monthly_price: number; effective_monthly_price?: number | null; max_branches: number; max_devices: number; quota_mode?: string; contact_sales?: boolean; sales_mode_limit?: number | null };
 type SalesModes = { takeaway: boolean; dine_in: boolean; general_sale: boolean };
@@ -11,31 +11,6 @@ const labels: Array<{key:keyof SalesModes;label:string;description:string}> = [
   {key:"dine_in",label:"นั่งโต๊ะ",description:"เปิดโต๊ะและคิดเงิน"},
   {key:"general_sale",label:"ร้านชำ / ขายทั่วไป",description:"บาร์โค้ด / SKU / ร้านค้าปลีก"}
 ];
-const ATTRIBUTION_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
-function readSignupAttribution() {
-  if (typeof window === "undefined") return {};
-  // Session storage is best-effort. A bad/blocked entry must not discard
-  // valid UTM parameters in the current registration URL.
-  let stored: Record<string, unknown> = {};
-  try {
-    const parsed: unknown = JSON.parse(window.sessionStorage.getItem("cpinno_marketing_attribution") || "{}");
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-      stored = parsed as Record<string, unknown>;
-    }
-  } catch {
-    // Direct tagged URLs still work when storage is unavailable.
-  }
-  const current = new URLSearchParams(window.location.search);
-  const values: Record<string, string> = {};
-  for (const key of ATTRIBUTION_PARAMS) {
-    const raw = current.get(key) || stored[key];
-    if (typeof raw !== "string") continue;
-    const tag = raw.trim();
-    // Match the server's whitelist: no free text, URLs, or email addresses.
-    if (/^[A-Za-z0-9][A-Za-z0-9._~-]{0,119}$/.test(tag)) values[key] = tag;
-  }
-  return values;
-}
 const formatPrice = (n:number) => new Intl.NumberFormat("th-TH", { style:"currency",currency:"THB",maximumFractionDigits:0 }).format(n);
 const countSelectedModes = (modes:SalesModes) => labels.reduce((count,item)=>count+(modes[item.key]?1:0),0);
 const resolveSalesModeLimit = (pkg:Package|null) => {
@@ -106,7 +81,7 @@ export default function RegisterStoreForm() {
     if(!consent){setError("กรุณายืนยันการยินยอมให้ใช้ข้อมูลเพื่อพิจารณาเปิดร้าน");return;}
     setSubmitting(true);setError("");
     try {
-      const attribution = readSignupAttribution();
+      const attribution = captureFirstTouchAttribution();
       const response=await fetch("/api/store-registration",{method:"POST",headers:{"content-type":"application/json"},
         body:JSON.stringify({submission_key:submissionKey,store_name:storeName,business_type:businessType,
           owner_name:ownerName,owner_phone:ownerPhone,owner_email:ownerEmail,

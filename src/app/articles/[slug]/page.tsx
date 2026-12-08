@@ -365,9 +365,9 @@ const articles: Article[] = [
     datePublished: "2026-10-21",
     dateModified: "2026-10-21",
     th: {
-      metaTitle: "ระบบ POS ราคาเท่าไหร่? รายเดือนและรายปี",
+      metaTitle: "ระบบ POS ราคาเท่าไหร่? เริ่ม 350 บาท/เดือน",
       metaDescription:
-        "ระบบ POS ราคาเท่าไร ดูตัวอย่างค่าใช้จ่ายรายเดือน รายปี Hardware และต้นทุนรวม พร้อมราคา CpiPOS Starter 350 บาท Growth 550 บาท และ Business 1,500 บาทต่อเดือน",
+        "เปรียบเทียบราคาโปรแกรม POS รายเดือนและรายปี เริ่มต้น 350 บาท/เดือน สำหรับร้านค้า ร้านอาหาร และคาเฟ่ พร้อมทดลองใช้งานฟรี 7 วัน",
       title: "POS ราคาเท่าไร? เปรียบเทียบรายเดือน รายปี และต้นทุนที่ควรรู้",
       lead:
         "ราคา POS ไม่ได้มีแค่ค่าซอฟต์แวร์ ร้านควรแยกค่าแพ็กเกจ ค่าอุปกรณ์ และบริการเพิ่มเติมออกจากกันก่อนเปรียบเทียบ เพื่อดูต้นทุนรวมที่เหมาะกับร้านจริง ไม่ใช่ดูเพียงราคาหน้าโฆษณา",
@@ -601,10 +601,13 @@ export default async function PosArticlePage({ params }: PageProps) {
                 {locale === "en" ? "Try CpiPOS free for 7 days" : "ทดลองใช้ฟรี CpiPOS 7 วัน"}
               </Link>
               <Link href="/packages/pos" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800">
-                {locale === "en" ? "View plans" : "ดูราคาและแพ็กเกจ"}
+                {locale === "en" ? "View plans" : "เปรียบเทียบราคาแพ็กเกจ CpiPOS"}
               </Link>
               {slug === "pos-android" ? (
                 <>
+                  <Link href="/pos-android" className="rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800">
+                    {locale === "en" ? "Explore Android POS" : "โปรแกรม POS สำหรับ Android"}
+                  </Link>
                   <Link href="/downloads#android" className="rounded-full border border-blue-200 bg-blue-50 px-5 py-3 text-sm font-semibold text-blue-800">
                     {locale === "en" ? "Download Android APK" : "ดาวน์โหลด CpiPOS Android"}
                   </Link>

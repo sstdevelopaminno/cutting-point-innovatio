@@ -50,9 +50,9 @@ const faqs = [
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: { absolute: "ระบบ POS สำหรับร้านค้าและร้านอาหาร | CpiPOS" },
+  title: { absolute: "ระบบ POS โปรแกรมขายหน้าร้าน | CpiPOS" },
   description:
-    "CpiPOS ระบบ POS สำหรับร้านค้า ร้านอาหาร คาเฟ่ และ SME จัดการขาย สินค้า สต๊อก และยอดขาย เริ่ม 350 บาท/เดือน มีทั้งรายเดือน รายปี และทดลองใช้ฟรี 7 วัน",
+    "CpiPOS โปรแกรมขายหน้าร้าน จัดการสินค้า สต๊อก และยอดขาย สำหรับร้านค้า ร้านอาหาร และ SME เริ่ม 350 บาท/เดือน ทดลองใช้ฟรี 7 วัน",
   keywords: [
     "POS",
     "ระบบ POS",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/pos" },
   openGraph: {
-    title: "ระบบ POS สำหรับร้านค้าและร้านอาหาร | CpiPOS",
+    title: "ระบบ POS โปรแกรมขายหน้าร้าน | CpiPOS",
     description:
       "เริ่มระบบ POS ได้ตั้งแต่ 350 บาท/เดือน ใช้กับร้านอาหาร ร้านค้า คาเฟ่ และ SME พร้อมทดลองใช้ฟรี 7 วัน",
     url: `${baseUrl}/pos`,
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ระบบ POS สำหรับร้านค้าและร้านอาหาร | CpiPOS",
+    title: "ระบบ POS โปรแกรมขายหน้าร้าน | CpiPOS",
     description: "ระบบ POS เริ่ม 350 บาท/เดือน พร้อมทดลองใช้ฟรี 7 วัน",
     images: ["/product-showcase/service-pos.png"],
   },
