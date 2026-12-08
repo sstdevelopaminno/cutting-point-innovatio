@@ -1,52 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { trackGaEvent } from "@/lib/ga";
-
-const ATTRIBUTION_KEY = "cpinno_marketing_attribution";
-const ATTRIBUTION_PARAMS = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_content",
-  "utm_term",
-] as const;
-
-type Attribution = Partial<Record<(typeof ATTRIBUTION_PARAMS)[number], string>>;
-
-function readAttribution(): Attribution {
-  if (typeof window === "undefined") return {};
-  try {
-    const raw = window.sessionStorage.getItem(ATTRIBUTION_KEY);
-    if (!raw) return {};
-    return JSON.parse(raw) as Attribution;
-  } catch {
-    return {};
-  }
-}
-
-function captureAttribution() {
-  if (typeof window === "undefined") return;
-  const params = new URLSearchParams(window.location.search);
-  const next: Attribution = {};
-
-  for (const key of ATTRIBUTION_PARAMS) {
-    const value = params.get(key);
-    if (value) next[key] = value;
-  }
-
-  if (Object.keys(next).length > 0) {
-    try {
-      window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(next));
-    } catch {
-      // Analytics must never block the user experience.
-    }
-  }
-}
+import { captureFirstTouchAttribution, trackGaEvent } from "@/lib/ga";
 
 function eventContext(anchor: HTMLAnchorElement) {
   return {
-    ...readAttribution(),
+    ...captureFirstTouchAttribution(),
     link_url: anchor.href,
     link_text: (anchor.textContent ?? "").trim().slice(0, 120),
     page_path: window.location.pathname,
@@ -55,7 +14,7 @@ function eventContext(anchor: HTMLAnchorElement) {
 
 export default function MarketingEventTracker() {
   useEffect(() => {
-    captureAttribution();
+    captureFirstTouchAttribution();
 
     const onClick = (event: MouseEvent) => {
       const target = event.target;
