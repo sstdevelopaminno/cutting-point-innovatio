@@ -32,7 +32,7 @@ export async function loadPublicStatus(request=fetch,now=Date.now()){
  const services=await Promise.all(SOURCES.map(async source=>{
  let state="unknown";
  try{
- const response=await request(source.url,{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(5000),next:{revalidate:300}});
+ const response=await request(source.url,{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(5000),cache:"no-store"});
  if(response.ok)state=normalizeReport(await response.json(),now);
  }catch{/* never report normal when unavailable */}
  return {id:source.id,state,days:dailyHistory(state,now)};

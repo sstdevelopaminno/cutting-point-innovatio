@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getRequestedLocale } from "@/lib/locale";
 import { loadPublicStatus, type ServiceState } from "@/lib/public-service-status.mjs";
 export const metadata: Metadata={title:"CPI Service Health | สถานะบริการ",description:"สถานะโครงสร้างพื้นฐานและประกาศบริการ Cutting Point Innovation",alternates:{canonical:"/status"},robots:{index:true,follow:true}};
-export const revalidate=300;
+export const dynamic="force-dynamic";
 const colors:Record<ServiceState,string>={operational:"bg-emerald-500",degraded:"bg-amber-400",partial:"bg-orange-500",outage:"bg-red-600",maintenance:"bg-blue-500",unknown:"bg-slate-300"};
 const copy={
  th:{heading:"สถานะบริการ CPI",intro:"ติดตามสถานะโครงสร้างพื้นฐานของ Cutting Point Innovation",summary:"สถานะผู้ให้บริการโครงสร้างพื้นฐาน",history:"รายงานย้อนหลัง 30 วัน",note:"ข้อมูลจากรายงานสาธารณะของผู้ให้บริการ ไม่ใช่การรับรองสถานะของทุกฐานข้อมูลหรือร้านค้า CpiPOS ช่องสีเทาคือไม่มีหลักฐานย้อนหลัง ช่องวันนี้คือรายงานล่าสุด ไม่ใช่ Uptime ตลอดวัน",checked:"ตรวจสอบล่าสุด (เวลาไทย)",data:"บริการโครงสร้างพื้นฐานฐานข้อมูล",hosting:"บริการโครงสร้างพื้นฐานเว็บไซต์",updates:"ประกาศและการบำรุงรักษา",contact:"ติดต่อฝ่ายบริการ",refresh:"โหลดรายงานใหม่",labels:{operational:"รายงานว่าปกติ",degraded:"ประสิทธิภาพลดลง",partial:"ขัดข้องบางส่วน",outage:"ขัดข้อง",maintenance:"บำรุงรักษา",unknown:"ยังไม่ยืนยัน"}},
