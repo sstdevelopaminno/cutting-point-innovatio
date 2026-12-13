@@ -28,14 +28,26 @@ export function dailyHistory(current,now=Date.now()){
  return {day:d.toISOString().slice(0,10),state:i===29?current:"unknown"};
  });
 }
+// Project only public incident text; do not expose raw component or account metadata.
+export function publicIncidents(raw){
+ if(!Array.isArray(raw?.incidents))return [];
+ return raw.incidents.slice(0,10).flatMap(incident=>{
+ if(typeof incident?.name!=="string"||!incident.name.trim())return [];
+ const updates=Array.isArray(incident.incident_updates)?incident.incident_updates.filter(u=>typeof u?.body==="string"):[];
+ const latest=updates.sort((a,b)=>(Date.parse(b.updated_at)||0)-(Date.parse(a.updated_at)||0))[0];
+ const time=Date.parse(latest?.updated_at??incident.updated_at??"");
+ return [{title:incident.name.slice(0,200),detail:latest?.body.slice(0,1200)??"",updatedAt:Number.isFinite(time)?new Date(time).toISOString():null}];
+ });
+}
 export async function loadPublicStatus(request=fetch,now=Date.now()){
  const services=await Promise.all(SOURCES.map(async source=>{
  let state="unknown";
+ let incidents=[];
  try{
  const response=await request(source.url,{headers:{Accept:"application/json"},redirect:"error",signal:AbortSignal.timeout(5000),cache:"no-store"});
- if(response.ok)state=normalizeReport(await response.json(),now);
+ if(response.ok){const raw=await response.json();state=normalizeReport(raw,now);if(state!=="unknown")incidents=publicIncidents(raw);}
  }catch{/* never report normal when unavailable */}
- return {id:source.id,state,days:dailyHistory(state,now)};
+ return {id:source.id,state,days:dailyHistory(state,now),incidents};
  }));
  return {checkedAt:new Date(now).toISOString(),state:summarize(services.map(s=>s.state)),services};
 }

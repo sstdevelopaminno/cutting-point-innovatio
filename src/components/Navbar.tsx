@@ -340,6 +340,7 @@ export default function Navbar({
                       <Link role="menuitem" href="/updates" onClick={() => setContactOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-sky-50 focus-visible:bg-sky-50">
                         {t.contactUpdates}
                       </Link>
+                          <Link role="menuitem" href="/status" onClick={() => setContactOpen(false)} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-sky-50 focus-visible:bg-sky-50">CPI Service Health</Link>
                       <Link
                         role="menuitem"
                         href="/articles"
@@ -750,6 +751,7 @@ export default function Navbar({
                           <Link href="/updates" onClick={() => { setMobileMenuOpen(false); setMobileContactOpen(false); }} className="block rounded-xl px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-sky-50">
                             {t.contactUpdates}
                           </Link>
+                          <Link href="/status" onClick={() => { setMobileMenuOpen(false); setMobileContactOpen(false); }} className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-sky-50 focus-visible:bg-sky-50">CPI Service Health</Link>
                           <Link
                             href="/articles"
                             onClick={() => {

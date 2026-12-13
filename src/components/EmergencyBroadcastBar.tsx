@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
 
@@ -135,7 +136,7 @@ export default function EmergencyBroadcastBar({ lang }: { lang: Lang }) {
       role="alert"
       aria-live={broadcast.severity === "emergency" ? "assertive" : "polite"}
     >
-      <div className="mx-auto flex w-full max-w-[1600px] items-start gap-3 px-4 py-2.5 sm:items-center sm:px-6 lg:px-10">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-start gap-3 px-4 py-2.5 sm:items-center sm:px-6 lg:px-10">
         <span
           aria-hidden="true"
           className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-current text-sm font-black sm:mt-0"
@@ -167,6 +168,7 @@ export default function EmergencyBroadcastBar({ lang }: { lang: Lang }) {
           </a>
         ) : null}
 
+        <Link href="/status" className="shrink-0 rounded-lg border border-current px-3 py-2 text-xs font-bold underline underline-offset-2 sm:text-sm">CPI Service Health</Link>
         <button
           type="button"
           onClick={dismiss}

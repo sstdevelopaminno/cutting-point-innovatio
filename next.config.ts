@@ -45,6 +45,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/st", destination: "/status", permanent: true },
       // Canonical Field Stories gallery (308 permanent redirect).
       { source: "/pos/field-stories", destination: "/pos-installations", permanent: true },
       // Common variants / old paths.
