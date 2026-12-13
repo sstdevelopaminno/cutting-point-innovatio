@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL.replace(/\/+$/, "");
 
   return [
+    { url: `${baseUrl}/status`, changeFrequency: "daily", priority: 0.6 },
     {
       url: `${baseUrl}/`,
       changeFrequency: "weekly",

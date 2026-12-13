@@ -47,6 +47,8 @@ jobs:
         run: node scripts/verify-android-tablet-1032.mjs
       - name: Public news privacy and navigation contract
         run: node scripts/verify-public-news.mjs
+      - name: Public service status fixtures
+        run: node --test scripts/verify-public-service-status.mjs
       - name: Production build
         run: |
           set -euo pipefail
