@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getRequestedLocale } from "@/lib/locale";
+import StatusTimeline from "@/components/StatusTimeline";
 import { loadPublicStatus, type ServiceState } from "@/lib/public-service-status.mjs";
-export const metadata: Metadata={title:"CPI Service Health | สถานะบริการ",description:"สถานะโครงสร้างพื้นฐานและประกาศบริการ Cutting Point Innovation",alternates:{canonical:"/status"},robots:{index:true,follow:true}};
+export const metadata: Metadata={title:"CPI Service Health | สถานะบริการ",description:"สถานะโครงสร้างพื้นฐานและประกาศบริการ Cutting Point Innovation",alternates:{canonical:"/status"},robots:{index:true,follow:true},openGraph:{title:"CPI Service Health",description:"Cutting Point Innovation infrastructure reports and service notices",url:"/status",siteName:"CUTTING POINT INNOVATION",images:[{url:"/brand/logo-en.png"}]},twitter:{card:"summary",title:"CPI Service Health",description:"Cutting Point Innovation service reports",images:["/brand/logo-icon.png"]}};
 export const dynamic="force-dynamic";
 const colors:Record<ServiceState,string>={operational:"bg-emerald-500",degraded:"bg-amber-400",partial:"bg-orange-500",outage:"bg-red-600",maintenance:"bg-blue-500",unknown:"bg-slate-300"};
 const copy={
@@ -29,12 +30,11 @@ export default async function StatusPage(){
  <h2 className="text-xl font-bold">{t.history}</h2>
  {report.services.map(service=><article key={service.id} className="mt-6 border-t border-slate-100 pt-5">
  <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-bold">{service.id==="data"?t.data:t.hosting}</h3><span className="flex items-center gap-2 text-sm"><span aria-hidden="true" className={`h-3 w-3 rounded-full ${colors[service.state]}`}/>{t.labels[service.state]}</span></div>
- <div className="mt-4 grid gap-0.5 sm:gap-1" style={{gridTemplateColumns:"repeat(30,minmax(0,1fr))"}} role="list" aria-label={t.history}>{service.days.map(day=><span key={day.day} role="listitem" aria-label={`${day.day}: ${t.labels[day.state]}`} title={`${day.day}: ${t.labels[day.state]}`} className={`h-8 rounded-sm ${colors[day.state]}`}/>)}</div>
- <div className="mt-2 flex justify-between text-xs text-slate-600"><span>{service.days[0]?.day}</span><span>{service.days.at(-1)?.day}</span></div>
+ <StatusTimeline days={service.days} labels={t.labels} locale={locale} service={service.id==="data"?t.data:t.hosting} />
  </article>)}
  <div className="mt-6 flex flex-wrap gap-3 text-xs text-slate-700">{Object.entries(t.labels).map(([key,label])=><span key={key} className="flex items-center gap-1.5"><span aria-hidden="true" className={`h-3 w-3 rounded-sm ${colors[key as ServiceState]}`}/>{label}</span>)}</div>
  <p className="mt-5 text-sm leading-relaxed text-slate-600">{t.note}</p>
  </section>
- <nav className="flex flex-wrap gap-3"><Link className="rounded-lg bg-blue-700 px-4 py-3 font-semibold text-white" href="/updates">{t.updates}</Link><Link className="rounded-lg border border-slate-300 bg-white px-4 py-3 font-semibold" href="/contact">{t.contact}</Link></nav>
+ <section className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="text-xl font-bold">{locale==="th"?"เหตุขัดข้องและสาเหตุ":locale==="lo"?"ເຫດຂັດຂ້ອງ":"Incidents and causes"}</h2><p className="mt-2 text-sm text-slate-600">{locale==="th"?"รายงานเหตุขัดข้องด้านล่างเป็นข้อมูลสาธารณะจากโครงสร้างพื้นฐาน ไม่ใช่ข้อสรุปสาเหตุของระบบ CPI โดยตรง":locale==="lo"?"ລາຍງານຈາກໂຄງສ້າງພື້ນຖານ":"Public infrastructure incident reports; not a verified CPI root cause."}</p>{report.services.map(service=><article key={service.id} className="mt-4 border-t pt-3"><h3 className="font-semibold">{service.id==="data"?t.data:t.hosting}</h3>{service.incidents.length?service.incidents.map((incident,i)=><details key={i} className="mt-2 rounded-lg border p-3"><summary className="cursor-pointer break-words font-medium">{incident.title}</summary><p className="mt-2 break-words text-sm text-slate-700 whitespace-pre-wrap">{incident.detail}</p>{incident.updatedAt&&<time className="mt-2 block text-xs text-slate-500" dateTime={incident.updatedAt}>{incident.updatedAt}</time>}</details>):<p className="mt-2 text-sm text-slate-600">{locale==="th"?"ไม่มีรายละเอียดเหตุขัดข้องที่ยืนยันได้จากรายงานนี้":locale==="lo"?"ບໍ່ມີລາຍລະອຽດທີ່ຢືນຢັນ":"No verified incident details in this report."}</p>}</article>)}</section><nav className="flex flex-wrap gap-3"><Link className="rounded-lg bg-blue-700 px-4 py-3 font-semibold text-white" href="/updates">{t.updates}</Link><Link className="rounded-lg border border-slate-300 bg-white px-4 py-3 font-semibold" href="/contact">{t.contact}</Link></nav>
  </div></main>;
 }
