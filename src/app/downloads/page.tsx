@@ -83,6 +83,19 @@ const glprinterAssetPinned = apkManifest.assets.some((asset) =>
 );
 const ANDROID_TABLET_RELEASE = glprinterAssetPinned ? ANDROID_TABLET_GLPRINTER_QA : framedAssetPinned ? ANDROID_TABLET_FRAMED_QA : cutterAssetPinned ? ANDROID_TABLET_CUTTER_QA : thermalAssetPinned ? ANDROID_TABLET_THERMAL_QA : ANDROID_TABLET_PREVIOUS_QA;
 
+const ANDROID_TABLET_EARLY_ACCESS = {
+  version: "v1.0.33 Early Access",
+  fileName: "CpIPOS-Android-POS-1.0.33.apk",
+  url: "/downloads/apk/CpIPOS-Android-POS-1.0.33.apk",
+} as const;
+const earlyAccessAssetPinned = apkManifest.assets.some((asset) =>
+  asset.fileName === ANDROID_TABLET_EARLY_ACCESS.fileName && asset.channel === "qa-tablet" &&
+  "source" in asset && asset.source === "verified-git" &&
+  asset.sourceCommit === "3dfe82cece527150f1f807768c0c77dd80ac0b6c" && asset.artifactId === 16651201857 &&
+  asset.url === "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/3dfe82cece527150f1f807768c0c77dd80ac0b6c/distribution/android/CpIPOS-Android-POS-1.0.33.apk" &&
+  asset.sha256 === "5659403d79cac136d63f7ba63f24111852923ef3a46c92b35417d3dda23e936e" && asset.size === 6607678
+);
+
 const ANDROID_TABLET_STABLE_1025 =
   "/downloads/apk/CpIPOS-Android-POS-1.0.25.apk";
 const WINDOWS_WEBPOS_PREVIOUS_BETA =
@@ -204,6 +217,7 @@ const copy = {
 type Lang = keyof typeof copy;
 
 const VERIFIED_COMPANY_APK_PATHS = new Set([
+  ...(earlyAccessAssetPinned ? [ANDROID_TABLET_EARLY_ACCESS.url] : []),
   ...(glprinterAssetPinned ? [ANDROID_TABLET_GLPRINTER_QA.url] : []),
   ...(framedAssetPinned ? [ANDROID_TABLET_FRAMED_QA.url] : []),
   ...(cutterAssetPinned ? [ANDROID_TABLET_CUTTER_QA.url] : []),
@@ -373,6 +387,22 @@ export default async function DownloadsPage() {
                 ? `Android Tablet ${framedAssetPinned ? "1.0.31" : cutterAssetPinned ? "1.0.30" : "1.0.29"} QA ສຳລັບທົດສອບການພິມ 80 mm ແລະຕັດເຈ້ຍ ໂດຍຝ່າຍຊ່ວຍເຫຼືອ. ຍັງບໍ່ຜ່ານການກວດຮັບອຸປະກອນຈິງ. ໃຫ້ໃຊ້ Stable 1.0.25 ສຳລັບການໃຊ້ງານທົ່ວໄປ`
                 : `Android Tablet ${framedAssetPinned ? "1.0.31" : cutterAssetPinned ? "1.0.30" : "1.0.29"} QA is a support-supervised 80 mm Bluetooth Lao raster and cutter pilot only. Physical acceptance is pending. Resolve pending sales before installing over the existing app; do not uninstall. Use Stable 1.0.25 for general use.`}
           </div>
+        )}
+
+        {earlyAccessAssetPinned && (
+          <section aria-labelledby="android-early-access" className="mx-auto mt-6 max-w-5xl rounded-3xl border border-amber-300/30 bg-amber-100/[0.07] p-5 sm:p-6">
+            <h2 id="android-early-access" className="text-xl font-extrabold text-white">Android Tablet {ANDROID_TABLET_EARLY_ACCESS.version}</h2>
+            <p className="mt-2 text-sm leading-7 text-amber-100">
+              {lang === "th"
+                ? "รุ่นทดลองสำหรับวัดระยะเวลาการพิมพ์ GLPrinter Bluetooth 80 mm ภายใต้การดูแลของฝ่าย Support เท่านั้น ยังไม่ผ่านการตรวจรับเครื่องจริง ไม่แนะนำให้ใช้บนเครื่องขายหลัก ไม่มีการบังคับอัปเดต ให้ปิดรายการขายค้างก่อนติดตั้ง ห้ามถอนแอปหรือล้างข้อมูล สำหรับการใช้งานทั่วไปเลือก Stable 1.0.25"
+                : lang === "lo"
+                  ? "ລຸ້ນທົດສອບ GLPrinter Bluetooth 80 mm ໂດຍຝ່າຍຊ່ວຍເຫຼືອເທົ່ານັ້ນ. ຍັງບໍ່ຜ່ານການກວດຮັບອຸປະກອນຈິງ. ຢ່າໃຊ້ໃນເຄື່ອງຂາຍຫຼັກ ຫຼື ຖອນແອັບ/ລ້າງຂໍ້ມູນ. ໃຊ້ Stable 1.0.25 ສຳລັບວຽກທົ່ວໄປ."
+                  : "Support-supervised GLPrinter 80 mm Bluetooth stage timing pilot only. Physical acceptance pending. Do not use on primary cashier devices. No forced update. Resolve pending sales before installing; never uninstall or clear data. Use Stable 1.0.25 for general use."}
+            </p>
+            <a href={ANDROID_TABLET_EARLY_ACCESS.url} className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-amber-300/60 bg-amber-300/10 px-5 py-3 text-sm font-bold text-amber-100 hover:bg-amber-300/20">
+              {lang === "th" ? "ดาวน์โหลด Android Tablet 1.0.33 (Early Access)" : lang === "lo" ? "ດາວໂຫຼດ Android Tablet 1.0.33 (Early Access)" : "Download Android Tablet 1.0.33 (Early Access)"}
+            </a>
+          </section>
         )}
 
         <section aria-labelledby="previous-versions" className="mx-auto mt-6 max-w-5xl rounded-3xl border border-slate-200/15 bg-white/[0.04] p-5 sm:p-6">
