@@ -1,0 +1,3 @@
+# CPI Service Health — phase 1
+
+Public /status on existing company website. Public provider summary reports only; never represent these as customer-specific availability. No new database, scheduled jobs, credentials or dependencies. Upstream request caching 300s, 5s timeout; failures show unknown. The 30-day UI has 29 unknown cells and a current-report cell until verified historical data is available. No uptime percentage is invented. Existing /updates is the official CPI announcements link. Future phases require confirmed data source schema, project-level sanitized health and historical coverage; do not expose private metrics, database sizes, tenant identifiers or provider tokens.

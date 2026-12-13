@@ -147,6 +147,7 @@ export default function Footer({
         </div>
       </div>
       <nav aria-label="Site links" className="mx-auto flex max-w-6xl flex-wrap gap-x-5 gap-y-2 px-6 pb-6 text-sm text-slate-300">
+        <Link href="/status" className="hover:text-white">สถานะบริการ / Service status</Link>
         <Link href="/packages" className="hover:text-white">แพ็กเกจบริการ / Packages</Link>
         <Link href="/templates/corporate" className="hover:text-white">เว็บไซต์องค์กร / Corporate website</Link>
         <Link href="/templates/ecommerce" className="hover:text-white">เว็บไซต์ร้านค้าออนไลน์ / Ecommerce</Link>
