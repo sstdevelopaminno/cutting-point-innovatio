@@ -26,7 +26,8 @@ function validate(asset) {
     if ((fileName !== "CpIPOS-Android-POS-1.0.31.apk" || asset.channel !== "qa-tablet" ||
         asset.sourceCommit !== "fe513451ddde41bb89c88d74e4beed49e05df7be" || asset.artifactId !== 15978763293 ||
         url !== "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/fe513451ddde41bb89c88d74e4beed49e05df7be/distribution/android/CpIPOS-Android-POS-1.0.31.apk" || sha256 !== "432afd1badb329cec329f2d5038f6f5d9fde33253de262cd4175099aba63148b" || size !== 6605705) &&
-        (fileName !== "CpIPOS-Android-POS-1.0.32.apk" || asset.channel !== "qa-tablet" || asset.sourceCommit !== "8cf519ab1784eafac24743f250469580aff463ab" || asset.artifactId !== 15985353152 || url !== "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/8cf519ab1784eafac24743f250469580aff463ab/distribution/android/CpIPOS-Android-POS-1.0.32.apk" || sha256 !== "dc1471141fb050622d580792026486e976db283e1fc42992b10f71ec9c98b0b2" || size !== 6606575)) {
+        (fileName !== "CpIPOS-Android-POS-1.0.32.apk" || asset.channel !== "qa-tablet" || asset.sourceCommit !== "8cf519ab1784eafac24743f250469580aff463ab" || asset.artifactId !== 15985353152 || url !== "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/8cf519ab1784eafac24743f250469580aff463ab/distribution/android/CpIPOS-Android-POS-1.0.32.apk" || sha256 !== "dc1471141fb050622d580792026486e976db283e1fc42992b10f71ec9c98b0b2" || size !== 6606575) &&
+        (fileName !== "CpIPOS-Android-POS-1.0.33.apk" || asset.channel !== "qa-tablet" || asset.sourceCommit !== "3dfe82cece527150f1f807768c0c77dd80ac0b6c" || asset.artifactId !== 16651201857 || url !== "https://raw.githubusercontent.com/sstdevelopaminno/CpIPOS/3dfe82cece527150f1f807768c0c77dd80ac0b6c/distribution/android/CpIPOS-Android-POS-1.0.33.apk" || sha256 !== "5659403d79cac136d63f7ba63f24111852923ef3a46c92b35417d3dda23e936e" || size !== 6607678)) {
       throw new Error("Unapproved verified Git installer");
     }
     return;
