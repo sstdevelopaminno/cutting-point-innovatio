@@ -635,7 +635,7 @@ const seoContent = useMemo(
               className="block h-auto w-full"
             />
             <span className="flex min-h-11 items-center justify-center gap-2 bg-white px-4 py-2 text-sm font-semibold text-blue-800 lg:hidden">
-              <ExternalLink size={15} aria-hidden="true" />
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
               {lang === "th" ? "แตะเพื่อขยายภาพ" : lang === "lo" ? "ແຕະເພື່ອຂະຫຍາຍຮູບ" : "Tap to enlarge"}
             </span>
           </a>
