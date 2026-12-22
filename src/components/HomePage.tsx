@@ -16,21 +16,22 @@ import PosPosterShowcase from "@/components/sections/PosPosterShowcase";
 
 const featureIcons = [ShieldCheck, Sparkles, Award, Layers];
 
-const heroProductSlides = [
+const heroFieldSlides = [
   {
-    src: "/home-hero/hero-slide-pos-ui.png",
-    altTh: "หน้าจอระบบ CpIPOS บนแท็บเล็ต",
-    altEn: "CpIPOS tablet interface",
+    src: "/home-hero/field/retail-checkout.webp",
+    caption: { th: "ติดตั้งระบบ POS หน้าร้านค้าปลีก–ค้าส่ง", en: "Retail and wholesale checkout installation", lo: "ຕິດຕັ້ງ POS ຮ້ານຂາຍຍ່ອຍ–ຂາຍສົ່ງ" },
   },
   {
-    src: "/home-hero/hero-slide-pos-system.png",
-    altTh: "ชุดระบบ POS สำหรับร้านค้า",
-    altEn: "POS system product set",
+    src: "/home-hero/field/desktop-pos.webp",
+    caption: { th: "ติดตั้งระบบ CpiPOS และอุปกรณ์หน้าร้าน", en: "CpiPOS and checkout equipment installation", lo: "ຕິດຕັ້ງ CpiPOS ແລະອຸປະກອນໜ້າຮ້ານ" },
   },
   {
-    src: "/home-hero/hero-slide-pos-devices.png",
-    altTh: "อุปกรณ์ POS สองหน้าจอ",
-    altEn: "Dual-screen POS devices",
+    src: "/home-hero/field/onsite-guidance.webp",
+    caption: { th: "แนะนำการใช้งานระบบ ณ สถานที่จริง", en: "On-site POS training and support", lo: "ແນະນຳການໃຊ້ POS ໃນສະຖານທີ່ຈິງ" },
+  },
+  {
+    src: "/home-hero/field/multi-device.webp",
+    caption: { th: "ใช้งาน CpiPOS บนคอมพิวเตอร์และแท็บเล็ต", en: "CpiPOS on a desktop and tablet", lo: "ໃຊ້ CpiPOS ໃນຄອມພິວເຕີແລະແທັບເລັດ" },
   },
 ] as const;
 
@@ -38,7 +39,10 @@ export default function HomePage() {
   const { lang } = useLang();
 
   const copy = getCopy(lang);
-  const [heroProductSlideIndex, setHeroProductSlideIndex] = useState(0);
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
+  const [heroPlaying, setHeroPlaying] = useState(true);
+  const [heroInteracting, setHeroInteracting] = useState(false);
+  const heroSlide = heroFieldSlides[heroSlideIndex];
   const [c20LiteVisible, setC20LiteVisible] = useState(false);
   const c20LiteRef = useRef<HTMLElement>(null);
   const customerLogoShowcase = useMemo(
@@ -129,19 +133,18 @@ export default function HomePage() {
       : "text-xs uppercase tracking-[0.3em] text-slate-600";
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!heroPlaying || heroInteracting || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
-      setHeroProductSlideIndex((current) => (current + 1) % heroProductSlides.length);
-    }, 4600);
-
+      if (!document.hidden) setHeroSlideIndex((current) => (current + 1) % heroFieldSlides.length);
+    }, 7000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [heroPlaying, heroInteracting]);
   useEffect(() => {
     const node = c20LiteRef.current;
     if (!node) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => setC20LiteVisible(entry.isIntersecting),
+      ([entry]) => { if (entry.isIntersecting) { setC20LiteVisible(true); observer.disconnect(); } },
       { rootMargin: "-20% 0px -20% 0px", threshold: 0.35 }
     );
 
@@ -474,7 +477,7 @@ const seoContent = useMemo(
       <main id="top">
         <section className="relative -mt-[78px] flex min-h-[calc(100svh-12px)] overflow-hidden bg-[#030609] pt-[78px] text-white sm:-mt-[84px] sm:min-h-[calc(100svh-18px)] sm:pt-[84px]">
           <Image
-            src="/home-hero/hero-bg-tech-banner.png"
+            src="/home-hero/hero-bg-tech-banner.webp"
             alt=""
             fill
             priority
@@ -542,53 +545,64 @@ const seoContent = useMemo(
               </div>
             </div>
 
-            <div className="relative min-h-[310px] sm:min-h-[410px] lg:min-h-[540px]">
-              <div className="hero-light-line absolute inset-x-[8%] bottom-14 h-px bg-gradient-to-r from-transparent via-[#8abfff]/80 to-[#25d18a]/45" />
-              <div className="absolute bottom-10 right-[14%] h-px w-[36%] bg-gradient-to-r from-transparent via-[#ffd166]/60 to-transparent" />
-              <div className="absolute bottom-7 left-[22%] h-7 w-[56%] rounded-full bg-black/55 blur-2xl" />
-              {heroProductSlides.map((slide, index) => {
-                const isActive = index === heroProductSlideIndex;
-                const isPrevious =
-                  index ===
-                  (heroProductSlideIndex - 1 + heroProductSlides.length) % heroProductSlides.length;
-                return (
-                  <div
-                    key={slide.src}
-                    className={`hero-product-float absolute inset-0 flex items-center justify-center transition duration-1000 ease-out ${
-                      isActive
-                        ? "z-20 translate-x-0 scale-100 opacity-100"
-                        : isPrevious
-                          ? "z-10 -translate-x-8 scale-95 opacity-0"
-                          : "z-0 translate-x-8 scale-95 opacity-0"
-                    }`}
-                    aria-hidden={!isActive}
-                  >
-                    <Image
-                      src={slide.src}
-                      alt={lang === "th" ? slide.altTh : slide.altEn}
-                      width={860}
-                      height={720}
-                      priority={index === 0}
-                      sizes="(min-width: 1024px) 46vw, 88vw"
-                      className="hero-product-image max-h-[290px] w-auto max-w-[92%] object-contain drop-shadow-[0_28px_44px_rgba(0,0,0,0.36)] sm:max-h-[390px] lg:max-h-[520px]"
-                    />
-                  </div>
-                );
-              })}
-              <div className="absolute bottom-3 left-1/2 z-30 flex -translate-x-1/2 items-center gap-2">
-                {heroProductSlides.map((slide, index) => (
-                  <span
-                    key={`${slide.src}-dot`}
-                    className={`h-1.5 rounded-full transition-all duration-300 ${
-                      index === heroProductSlideIndex ? "w-8 bg-[#0a91ff]" : "w-2 bg-white/35"
-                    }`}
+            <div
+              id="hero-fieldwork"
+              className="relative min-w-0 self-center"
+              aria-label={lang === "th" ? "ภาพผลงานติดตั้งจริง" : lang === "lo" ? "ຮູບຜົນງານຕິດຕັ້ງຈິງ" : "Real installation photos"}
+              onPointerEnter={() => setHeroInteracting(true)}
+              onPointerLeave={() => setHeroInteracting(false)}
+              onFocusCapture={() => setHeroInteracting(true)}
+              onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeroInteracting(false); }}
+            >
+              <figure className="overflow-hidden rounded-2xl border border-sky-200/25 bg-[#071528] shadow-[0_22px_64px_rgba(0,0,0,0.35)]">
+                <div className="relative aspect-video w-full bg-slate-950">
+                  <Image
+                    key={heroSlide.src}
+                    src={heroSlide.src}
+                    alt={heroSlide.caption[lang]}
+                    width={1280}
+                    height={720}
+                    priority={heroSlideIndex === 0}
+                    sizes="(min-width: 1280px) 670px, (min-width: 1024px) 48vw, 94vw"
+                    className="h-full w-full object-contain"
                   />
+                </div>
+                <figcaption className="flex min-h-[70px] flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-sky-300">
+                      {lang === "th" ? "ภาพจากการลงพื้นที่จริง" : lang === "lo" ? "ຮູບຈາກການລົງພື້ນທີ່ຈິງ" : "Real on-site work"}
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-white">{heroSlide.caption[lang]}</p>
+                  </div>
+                  <span className="text-xs tabular-nums text-slate-300">{heroSlideIndex + 1} / {heroFieldSlides.length}</span>
+                </figcaption>
+              </figure>
+              <div className="mt-3 flex items-center justify-center gap-1.5">
+                {heroFieldSlides.map((slide, index) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    aria-label={slide.caption[lang]}
+                    aria-pressed={index === heroSlideIndex}
+                    onClick={() => { setHeroSlideIndex(index); setHeroPlaying(false); }}
+                    className="grid h-10 w-10 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky-300"
+                  >
+                    <span className={`h-2 rounded-full transition-all ${index === heroSlideIndex ? "w-7 bg-sky-400" : "w-2 bg-white/50"}`} />
+                  </button>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => setHeroPlaying((playing) => !playing)}
+                  className="ml-1 grid h-10 w-10 place-items-center rounded-lg bg-white/10 text-white focus-visible:outline-2 focus-visible:outline-sky-300 motion-reduce:hidden"
+                  aria-label={heroPlaying ? (lang === "th" ? "หยุดสไลด์" : lang === "lo" ? "ຢຸດສະໄລດ໌" : "Pause slides") : (lang === "th" ? "เล่นสไลด์" : lang === "lo" ? "ຫຼິ້ນສະໄລດ໌" : "Play slides")}
+                >
+                  <span aria-hidden="true" className="text-sm font-bold">{heroPlaying ? "Ⅱ" : "▶"}</span>
+                </button>
               </div>
             </div>
           </div>
         </section>
-        <section id="seo" className="bg-white py-20 md:py-24">
+        <section id="seo" className="bg-white pt-16 pb-8 md:pt-20 md:pb-10">
           <div className="mx-auto w-full max-w-6xl px-6">
             {seoContent.sections.slice(0, 1).map((section) => (
               <div key={section.h2} className="space-y-6 text-center">
@@ -602,6 +616,55 @@ const seoContent = useMemo(
                 ))}
               </div>
             ))}
+          </div>
+        </section>
+        <section
+          ref={c20LiteRef}
+          id="c20-lite-pos"
+          data-c20-active={c20LiteVisible ? "true" : "false"}
+          className="relative isolate min-h-[520px] overflow-hidden bg-white py-16 sm:min-h-[560px] md:min-h-[620px] md:py-20"
+        >
+          <Image
+            src="/products/c20-lite-bg.webp"
+            alt=""
+            fill
+            className="-z-20 object-cover object-center"
+            sizes="100vw"
+            priority={false}
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.92)_34%,rgba(255,255,255,0.58)_58%,rgba(255,255,255,0.12)_100%)]" />
+          <div className="c20-highlight-sweep pointer-events-none absolute inset-y-0 left-[-25%] z-0 w-1/3 bg-gradient-to-r from-transparent via-slate-300/45 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 bg-gradient-to-b from-white via-white/80 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-24 bg-gradient-to-t from-white via-white/75 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-[2] w-10 bg-gradient-to-r from-white/95 to-transparent sm:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-[2] w-10 bg-gradient-to-l from-white/90 to-transparent sm:w-16" />
+          <div className="mx-auto flex min-h-[410px] w-full max-w-[1500px] flex-col justify-center px-6 sm:block sm:px-10 lg:px-16 xl:px-20">
+            <div className="relative z-10 max-w-xl pt-4 text-slate-950">
+              <h2 className="c20-copy c20-copy-1 font-[var(--font-body)] text-5xl font-extrabold leading-none tracking-normal text-slate-950 sm:text-6xl lg:text-7xl">
+                C20 Lite
+              </h2>
+              <p className="c20-copy c20-copy-2 mt-5 max-w-[15ch] font-[var(--font-body)] text-2xl font-extrabold leading-tight tracking-normal text-slate-950 sm:max-w-none sm:text-3xl lg:text-4xl">
+                Android Desktop POS <span className="block sm:inline">Terminal</span>
+              </p>
+              <p className="c20-copy c20-copy-3 mt-6 max-w-[22rem] text-base font-medium leading-8 text-slate-700 sm:max-w-lg sm:text-lg">
+                {lang === "th"
+                  ? "Hardware เป็นทางเลือกสำหรับร้านที่ต้องการเครื่องเฉพาะ หากมีอุปกรณ์ Android ที่รองรับอยู่แล้ว สามารถเริ่มใช้ CpiPOS ได้ก่อน"
+                  : "Dedicated POS hardware is optional. If you already have a compatible Android device, you can start with CpiPOS first."}
+              </p>
+            </div>
+            <div className="pointer-events-none relative z-[1] mx-auto mt-8 w-[64%] max-w-[280px] self-end sm:absolute sm:bottom-[1%] sm:right-[2%] sm:mt-0 sm:w-[48%] sm:max-w-[560px] lg:right-[8%] lg:w-[36%] xl:right-[10%] xl:w-[34%]">
+              <div className="c20-device relative aspect-[1242/1177] w-full">
+                <Image
+                  src="/products/c20-lite-device-cutout.webp"
+                  alt="C20 Lite Android Desktop POS Terminal"
+                  fill
+                  className="object-contain object-bottom"
+                  sizes="(min-width: 1280px) 34vw, (min-width: 1024px) 36vw, 64vw"
+                  priority={false}
+                />
+              </div>
+            </div>
           </div>
         </section>
         <CorporateShowcase />
@@ -638,56 +701,7 @@ const seoContent = useMemo(
         </section>
         */}
 
-        <section
-          ref={c20LiteRef}
-          id="c20-lite-pos"
-          data-c20-active={c20LiteVisible ? "true" : "false"}
-          className="relative isolate min-h-[520px] overflow-hidden bg-white py-16 sm:min-h-[560px] md:min-h-[620px] md:py-20"
-        >
-          <Image
-            src="/products/c20-lite-bg.png"
-            alt=""
-            fill
-            className="-z-20 object-cover object-center"
-            sizes="100vw"
-            priority={false}
-            aria-hidden="true"
-          />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.92)_34%,rgba(255,255,255,0.58)_58%,rgba(255,255,255,0.12)_100%)]" />
-          <div className="c20-highlight-sweep pointer-events-none absolute inset-y-0 left-[-25%] z-0 w-1/3 bg-gradient-to-r from-transparent via-slate-300/45 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 bg-gradient-to-b from-white via-white/80 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-24 bg-gradient-to-t from-white via-white/75 to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-[2] w-10 bg-gradient-to-r from-white/95 to-transparent sm:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-[2] w-10 bg-gradient-to-l from-white/90 to-transparent sm:w-16" />
-          <div className="mx-auto flex min-h-[410px] w-full max-w-[1500px] flex-col justify-center px-6 sm:block sm:px-10 lg:px-16 xl:px-20">
-            <div className="relative z-10 max-w-xl pt-4 text-slate-950">
-              <h2 className="c20-copy c20-copy-1 font-[var(--font-body)] text-5xl font-extrabold leading-none tracking-normal text-slate-950 sm:text-6xl lg:text-7xl">
-                C20 Lite
-              </h2>
-              <p className="c20-copy c20-copy-2 mt-5 max-w-[15ch] font-[var(--font-body)] text-2xl font-extrabold leading-tight tracking-normal text-slate-950 sm:max-w-none sm:text-3xl lg:text-4xl">
-                Android Desktop POS <span className="block sm:inline">Terminal</span>
-              </p>
-              <p className="c20-copy c20-copy-3 mt-6 max-w-[22rem] text-base font-medium leading-8 text-slate-700 sm:max-w-lg sm:text-lg">
-                {lang === "th"
-                  ? "Hardware เป็นทางเลือกสำหรับร้านที่ต้องการเครื่องเฉพาะ หากมีอุปกรณ์ Android ที่รองรับอยู่แล้ว สามารถเริ่มใช้ CpiPOS ได้ก่อน"
-                  : "Dedicated POS hardware is optional. If you already have a compatible Android device, you can start with CpiPOS first."}
-              </p>
-            </div>
-            <div className="pointer-events-none relative z-[1] mx-auto mt-8 w-[64%] max-w-[280px] self-end sm:absolute sm:bottom-[-2%] sm:right-[2%] sm:mt-0 sm:w-[48%] sm:max-w-[560px] lg:right-[8%] lg:w-[36%] xl:right-[10%] xl:w-[34%]">
-              <div className="c20-device relative aspect-[1242/1177] w-full">
-                <Image
-                  src="/products/c20-lite-device-cutout.png"
-                  alt="C20 Lite Android Desktop POS Terminal"
-                  fill
-                  className="object-contain object-bottom"
-                  sizes="(min-width: 1280px) 34vw, (min-width: 1024px) 36vw, 64vw"
-                  priority={false}
-                  unoptimized
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+
 
         <section id="main-services" className="relative isolate overflow-hidden border-y border-blue-100 bg-gradient-to-b from-white via-blue-50/70 to-white py-16 sm:py-20">
           <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8">
@@ -1147,28 +1161,9 @@ const seoContent = useMemo(
         </section>
       </main>
       <style>{`
-        .hero-product-float {
-          will-change: opacity, transform;
-        }
-
-        .hero-product-image {
-          animation: hero-product-float 6s ease-in-out infinite;
-          will-change: transform;
-        }
-
-
-        @keyframes hero-product-float {
-          0%, 100% {
-            transform: translateY(0) rotate(-1deg);
-          }
-          50% {
-            transform: translateY(-14px) rotate(1deg);
-          }
-        }
-
         .c20-copy {
-          opacity: 0;
-          transform: translateY(24px);
+          opacity: 1;
+          transform: none;
         }
 
         #c20-lite-pos[data-c20-active="true"] .c20-copy {
@@ -1184,8 +1179,8 @@ const seoContent = useMemo(
         }
 
         .c20-device {
-          opacity: 0;
-          transform: translateX(42px) scale(0.96);
+          opacity: 1;
+          transform: none;
           filter: drop-shadow(0 24px 42px rgba(15, 23, 42, 0.22));
         }
 
@@ -1204,6 +1199,7 @@ const seoContent = useMemo(
         }
 
         @keyframes c20-copy-reveal {
+          from { opacity: 0; transform: translateY(24px); }
           to {
             opacity: 1;
             transform: translateY(0);
@@ -1256,7 +1252,6 @@ const seoContent = useMemo(
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .hero-product-image,
           #c20-lite-pos[data-c20-active="true"] .c20-copy,
           #c20-lite-pos[data-c20-active="true"] .c20-device,
           #c20-lite-pos[data-c20-active="true"] .c20-highlight-sweep {
