@@ -131,6 +131,11 @@ export default function HomePage() {
       altTh: "บริษัท ส.วิพา รีไซเคิล จำกัด",
       altEn: "S. VIPA RECYCLING CO., LTD.",
     },
+    {
+      src: "/customer-logos/sao-thong-talay-dong.png",
+      altTh: "เสาธง ทะเลดอง",
+      altEn: "Sao Thong Talay Dong",
+    },
       ] as const,
     []
   );
