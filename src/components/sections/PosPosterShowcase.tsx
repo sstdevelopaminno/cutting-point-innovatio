@@ -21,19 +21,19 @@ const translations = {
   th: {
     prev: "ภาพก่อนหน้า", next: "ภาพถัดไป", select: "เลือกภาพโปรโมต CpiPOS",
     full: "เปิดภาพขนาดเต็ม", image: "ภาพ", thaiArtwork: "",
-    pricing: "ดูราคาและสิทธิ์ล่าสุด", downloads: "ดาวน์โหลด CpiPOS", trial: "ทดลองใช้ฟรี 7 วัน",
+    pricing: "ดูราคาและสิทธิ์ล่าสุด", downloads: "ดาวน์โหลด Android", windows: "ดาวน์โหลด Windows", trial: "ทดลองใช้ฟรี 7 วัน", consult: "ปรึกษาทีม CPI",
     concept: "สอบถามทีม CPI", conceptNote: "ภาพแนวคิดแบรนด์ผลิตภัณฑ์ โปรดสอบถามสถานะการให้บริการก่อนใช้งาน",
   },
   en: {
     prev: "Previous image", next: "Next image", select: "Choose a CpiPOS poster",
     full: "Open full-size image", image: "Image", thaiArtwork: "Promotional artwork in Thai.",
-    pricing: "See current plans and prices", downloads: "Download CpiPOS", trial: "Start a free 7-day trial",
+    pricing: "See current plans and prices", downloads: "Download Android", windows: "Download Windows", trial: "Start a free 7-day trial", consult: "Talk to the CPI team",
     concept: "Ask the CPI team", conceptNote: "Product brand concept. Please contact CPI for availability.",
   },
   lo: {
     prev: "ຮູບກ່ອນໜ້າ", next: "ຮູບຖັດໄປ", select: "ເລືອກຮູບໂຄສະນາ CpiPOS",
     full: "ເປີດຮູບຂະໜາດເຕັມ", image: "ຮູບ", thaiArtwork: "ຮູບໂຄສະນາເປັນພາສາໄທ.",
-    pricing: "ເບິ່ງແພັກເກດ ແລະ ລາຄາລ່າສຸດ", downloads: "ດາວໂຫຼດ CpiPOS", trial: "ທົດລອງໃຊ້ຟຣີ 7 ມື້",
+    pricing: "ເບິ່ງແພັກເກດ ແລະ ລາຄາລ່າສຸດ", downloads: "ດາວໂຫຼດ Android", windows: "ດາວໂຫຼດ Windows", trial: "ທົດລອງໃຊ້ຟຣີ 7 ມື້", consult: "ສອບຖາມທີມ CPI",
     concept: "ສອບຖາມທີມ CPI", conceptNote: "ແນວຄິດແບຣນຜະລິດຕະພັນ. ກະລຸນາສອບຖາມການເປີດບໍລິການ.",
   },
 } as const;
@@ -45,7 +45,25 @@ const routes = {
   concept: "/contact",
 } as const;
 
-const posterUrl = (file: (typeof posters)[number]["file"]) =>
+type Poster = (typeof posters)[number];
+
+function posterActionHref(poster: Poster, consult = false) {
+  const isContact = consult || poster.action === "concept";
+  const campaign = isContact
+    ? poster.action === "concept" ? "cpi_marketpos_concept" : "cpipos_contact"
+    : "cpipos_inbound";
+  const query = new URLSearchParams({
+    utm_source: "website",
+    utm_medium: "homepage",
+    utm_campaign: campaign,
+    utm_content: `poster_${poster.file}`,
+  });
+  if (isContact) return `${routes.concept}?${query}#contact-form`;
+  const hash = poster.action === "downloads" ? poster.file === "windows-retail" ? "#windows" : "#android" : "";
+  return `${routes[poster.action]}?${query}${hash}`;
+}
+
+const posterUrl = (file: Poster["file"]) =>
   `/product-showcase/posters/${file}.webp`;
 
 export default function PosPosterShowcase() {
@@ -90,9 +108,14 @@ export default function PosPosterShowcase() {
         {t.thaiArtwork ? <p className="mt-3 text-xs text-slate-500">{t.thaiArtwork}</p> : null}
         {selected.action === "concept" ? <p className="mt-4 text-sm leading-6 text-slate-600">{t.conceptNote}</p> : null}
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={routes[selected.action]} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-            {t[selected.action]} <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+          <Link href={posterActionHref(selected)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+            {selected.file === "windows-retail" ? t.windows : t[selected.action]} <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </Link>
+          {selected.action !== "concept" ? (
+            <Link href={posterActionHref(selected, true)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-800 transition hover:border-blue-400 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+              {t.consult} <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          ) : null}
           <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-400 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
             {t.full} <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
           </a>

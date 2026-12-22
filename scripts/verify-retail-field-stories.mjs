@@ -99,3 +99,13 @@ assert.ok(!posterShowcase.includes("setInterval"));
 assert.ok(posterShowcase.includes('pricing: "/packages/pos"'));
 assert.ok(posterShowcase.includes('concept: "/contact"') && posterShowcase.includes("conceptNote"));
 console.log("PASS: eight new POS posters, manual selection, full image fit, current pricing and concept routes.");
+// Poster actions lead to the matching platform or editable contact form,
+// with internal source attribution (never changing external first-touch logic).
+assert.ok(posterShowcase.includes('poster.file === "windows-retail" ? "#windows" : "#android"'));
+assert.ok(posterShowcase.includes('posterActionHref(selected, true)'));
+assert.ok(posterShowcase.includes('utm_source: "website"'));
+assert.ok(posterShowcase.includes('utm_content: `poster_${poster.file}`'));
+assert.ok(posterShowcase.includes('cpi_marketpos_concept'));
+assert.ok(posterShowcase.includes('cpipos_contact'));
+assert.ok(posterShowcase.includes('#contact-form'));
+console.log("PASS: poster platform routes and existing contact/attribution contract.");
