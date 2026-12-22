@@ -63,141 +63,82 @@ body::-webkit-scrollbar,
   display: none;
 }
 
-/* The fieldwork visual is part of the existing hero background, not a separate card.
-   Layer only the original privacy-reviewed photo and CSS light accents. */
+/* A full-bleed photographic layer on the hero, rather than a bordered image.
+   Separate nested masks fade both axes, including in Safari/WebKit. */
 .hero-fieldwork {
+  position: relative;
   isolation: isolate;
+  min-width: 0;
+  margin-inline: -1.5rem;
 }
 .hero-field-visual {
   position: relative;
-  aspect-ratio: 1.66;
-  margin-inline: -2%;
+  aspect-ratio: 1.35;
   isolation: isolate;
 }
 .hero-field-glow {
   position: absolute;
-  inset: -12% -9% -10% -8%;
-  background:
-    radial-gradient(ellipse at 73% 48%, rgb(23 114 255 / 26%), transparent 62%),
-    radial-gradient(ellipse at 53% 90%, rgb(0 202 255 / 21%), transparent 46%);
+  inset: 0;
+  background: radial-gradient(ellipse at 75% 80%, rgb(12 118 255 / 24%), transparent 68%);
   pointer-events: none;
 }
 .hero-field-photo {
   position: absolute;
-  inset: 3% 0 1% 0;
+  inset: 0;
   overflow: hidden;
-  /* Diagonal fade at the left; soft edges on the other three sides reveal
-     the original navy/electric-blue background beneath the photograph. */
-  mask-image:
-    linear-gradient(105deg, transparent 0%, #000 16%, #000 86%, transparent 100%),
-    linear-gradient(to bottom, transparent, #000 12%, #000 83%, transparent);
-  mask-composite: intersect;
+  --vertical-fade: linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 10%) 4%, rgb(0 0 0 / 50%) 10%, #000 19%, #000 74%, rgb(0 0 0 / 65%) 84%, rgb(0 0 0 / 12%) 96%, transparent 100%);
+  -webkit-mask-image: var(--vertical-fade);
+  mask-image: var(--vertical-fade);
 }
-.hero-field-photo::after {
+.hero-field-photo-crossfade {
+  position: absolute;
+  inset: 0;
+  --horizontal-fade: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 35%) 4%, #000 12%, #000 87%, rgb(0 0 0 / 35%) 96%, transparent 100%);
+  -webkit-mask-image: var(--horizontal-fade);
+  mask-image: var(--horizontal-fade);
+}
+.hero-field-photo-crossfade::after {
   position: absolute;
   inset: 0;
   content: "";
   pointer-events: none;
-  background: linear-gradient(120deg, rgb(3 12 30 / 17%), transparent 35%, transparent 64%, rgb(19 99 197 / 17%)),
-    linear-gradient(to top, rgb(7 70 151 / 18%), transparent 25%);
+  background: linear-gradient(to top, rgb(5 69 165 / 40%), transparent 34%),
+    linear-gradient(115deg, rgb(6 20 46 / 18%), transparent 55%, rgb(19 99 197 / 10%));
 }
 .hero-field-image {
   animation: hero-field-reveal 650ms ease-out both;
 }
-.hero-field-edge {
-  position: absolute;
-  pointer-events: none;
-  border-color: rgb(74 196 255 / 54%);
-  border-style: solid;
-  filter: drop-shadow(0 0 5px rgb(33 155 255 / 73%));
-}
-.hero-field-edge-top {
-  top: 1%;
-  right: 4%;
-  width: 29%;
-  height: 18%;
-  border-width: 1px 1px 0 0;
-  transform: skewX(-34deg);
-  transform-origin: top right;
-  mask-image: linear-gradient(115deg, transparent, #000 45%, #000 72%, transparent);
-}
-.hero-field-edge-bottom {
-  bottom: 2%;
-  left: 6%;
-  width: 37%;
-  height: 16%;
-  border-width: 0 0 1px 1px;
-  transform: skewX(-34deg);
-  transform-origin: bottom left;
-  mask-image: linear-gradient(110deg, transparent, #000 28%, #000 66%, transparent);
-}
-.hero-field-spark {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #37bdf8 36%, #c1edff 54%, #36a1ff 68%, transparent);
-  box-shadow: 0 0 16px rgb(24 159 255 / 70%);
-  opacity: .9;
-}
-.hero-field-spark-top {
-  top: 1%;
-  right: 8%;
-  width: 22%;
-}
-.hero-field-spark-bottom {
-  bottom: 2%;
-  left: 12%;
-  width: 26%;
-}
-.hero-field-footer {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem 1rem;
-  justify-content: space-between;
-  padding: .6rem 2% 0;
-}
-.hero-field-caption {
-  flex: 1 1 14rem;
-  border-inline-start: 2px solid #22b8ff;
-  padding-inline-start: .8rem;
-}
 .hero-field-controls {
-  margin-inline-start: auto;
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: .35rem;
 }
-
 @media (min-width: 1024px) {
+  .hero-fieldwork {
+    position: absolute;
+    /* Extend to the actual viewport edge, even beyond the centered content grid. */
+    inset-block: 0;
+    left: 39%;
+    right: min(0px, calc((1280px - 100vw) / 2));
+    margin: 0;
+  }
   .hero-field-visual {
-    margin-inline: -3% -6%;
-    aspect-ratio: 1.65;
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
   }
-}
-@media (max-width: 640px) {
-  .hero-field-visual {
-    aspect-ratio: 1.74;
-    margin-inline: -4%;
-  }
-  .hero-field-photo {
-    mask-image:
-      linear-gradient(100deg, transparent, #000 9%, #000 92%, transparent),
-      linear-gradient(to bottom, transparent, #000 9%, #000 88%, transparent);
-  }
-  .hero-field-footer {
-    gap: 0;
-    padding: .25rem 0 0;
-  }
-  .hero-field-caption {
-    flex-basis: 100%;
+  .hero-field-photo-crossfade {
+    --horizontal-fade: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 5%) 5%, rgb(0 0 0 / 28%) 12%, rgb(0 0 0 / 75%) 23%, #000 34%, #000 80%, rgb(0 0 0 / 65%) 91%, rgb(0 0 0 / 12%) 98%, transparent 100%);
   }
   .hero-field-controls {
-    margin: 0 auto;
+    inset-inline: auto 4%;
+    bottom: 1rem;
   }
 }
 @keyframes hero-field-reveal {
-  from { opacity: .25; transform: scale(1.025) translateX(5px); }
-  to { opacity: 1; transform: scale(1) translateX(0); }
+  from { opacity: .25; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-field-image { animation: none; }

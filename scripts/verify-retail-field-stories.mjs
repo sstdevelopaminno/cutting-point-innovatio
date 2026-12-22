@@ -137,11 +137,14 @@ console.log("PASS: four real field photographs, accessible controls, C20 Lite di
 const fieldMarkup = home.slice(home.indexOf('id="hero-fieldwork"'), home.indexOf('id="seo"'));
 const globalCss = readFileSync("src/app/globals.css", "utf8");
 assert.ok(fieldMarkup.includes('className="hero-field-photo"'));
-assert.ok(fieldMarkup.includes('hero-field-edge-top') && fieldMarkup.includes('hero-field-edge-bottom'));
-assert.ok(fieldMarkup.includes('hero-field-caption'));
+assert.ok(fieldMarkup.includes('hero-field-photo-crossfade'));
+assert.ok(!fieldMarkup.includes('hero-field-caption') && !fieldMarkup.includes('<figcaption'));
+assert.ok(!fieldMarkup.includes('hero-field-edge') && !fieldMarkup.includes('hero-field-spark'));
+assert.ok(fieldMarkup.includes('alt={heroSlide.caption[lang]}'));
 assert.ok(!fieldMarkup.includes('rounded-2xl border') && !fieldMarkup.includes('bg-[#071528]'));
-assert.ok(globalCss.includes('mask-composite: intersect'));
+assert.ok(globalCss.includes('-webkit-mask-image: var(--vertical-fade)') && globalCss.includes('-webkit-mask-image: var(--horizontal-fade)'));
+assert.ok(globalCss.includes('right: min(0px, calc((1280px - 100vw) / 2))'));
 assert.ok(globalCss.includes('@media (prefers-reduced-motion: reduce)'));
 assert.equal(heroPhotos[0], "/home-hero/field/tablet-catalog.webp", "bright genuine fieldwork shown first");
 assert.ok(!heroPhotos.includes("/home-hero/field/multi-device.webp"), "retire dark multi-device picture from rotating hero");
-console.log("PASS: integrated hero photograph, gradient edge mask, luminous accents, compact controls and reduced-motion behavior.");
+console.log("PASS: integrated hero photograph, full-bleed layout, nested Safari-compatible edge fades, no visible captions, compact controls and reduced-motion behavior.");
