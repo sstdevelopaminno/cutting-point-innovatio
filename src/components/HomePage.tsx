@@ -547,17 +547,17 @@ const seoContent = useMemo(
 
             <div
               id="hero-fieldwork"
-              className="hero-fieldwork relative min-w-0 self-center"
+              className="hero-fieldwork min-w-0"
               aria-label={lang === "th" ? "ภาพผลงานติดตั้งจริง" : lang === "lo" ? "ຮູບຜົນງານຕິດຕັ້ງຈິງ" : "Real installation photos"}
               onPointerEnter={() => setHeroInteracting(true)}
               onPointerLeave={() => setHeroInteracting(false)}
               onFocusCapture={() => setHeroInteracting(true)}
               onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeroInteracting(false); }}
             >
-              <figure className="relative m-0">
-                <div className="hero-field-visual">
-                  <div className="hero-field-glow" aria-hidden="true" />
-                  <div className="hero-field-photo">
+              <div className="hero-field-visual">
+                <div className="hero-field-glow" aria-hidden="true" />
+                <div className="hero-field-photo">
+                  <div className="hero-field-photo-crossfade">
                     <Image
                       key={heroSlide.src}
                       src={heroSlide.src}
@@ -565,23 +565,13 @@ const seoContent = useMemo(
                       width={1280}
                       height={720}
                       priority={heroSlideIndex === 0}
-                      sizes="(min-width: 1280px) 760px, (min-width: 1024px) 53vw, 96vw"
+                      sizes="(min-width: 1024px) 62vw, 100vw"
                       className="hero-field-image h-full w-full object-cover"
                     />
                   </div>
-                  <div className="hero-field-edge hero-field-edge-top" aria-hidden="true" />
-                  <div className="hero-field-edge hero-field-edge-bottom" aria-hidden="true" />
-                  <div className="hero-field-spark hero-field-spark-top" aria-hidden="true" />
-                  <div className="hero-field-spark hero-field-spark-bottom" aria-hidden="true" />
                 </div>
-                <figcaption className="hero-field-footer">
-                  <div className="hero-field-caption min-w-0">
-                    <p className="text-xs font-semibold tracking-wide text-sky-300">
-                      {lang === "th" ? "ผลงานจากการลงพื้นที่จริง" : lang === "lo" ? "ຜົນງານຈາກການລົງພື້ນທີ່ຈິງ" : "Real on-site work"}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold leading-relaxed text-white">{heroSlide.caption[lang]}</p>
-                  </div>
-                  <div className="hero-field-controls flex shrink-0 items-center justify-end gap-0.5">
+              </div>
+              <div className="hero-field-controls flex items-center justify-center gap-0.5">
                     {heroFieldSlides.map((slide, index) => (
                       <button
                         key={slide.src}
@@ -602,9 +592,7 @@ const seoContent = useMemo(
                     >
                       <span aria-hidden="true" className="text-sm font-bold">{heroPlaying ? "Ⅱ" : "▶"}</span>
                     </button>
-                  </div>
-                </figcaption>
-              </figure>
+              </div>
             </div>
           </div>
         </section>
