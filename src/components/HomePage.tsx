@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLang } from "@/components/LangContext";
 import { getCopy } from "@/lib/i18n";
 import BusinessPartnerSection from "@/components/sections/business-partner-section";
+import CorporateShowcase from "@/components/sections/CorporateShowcase";
 
 const featureIcons = [ShieldCheck, Sparkles, Award, Layers];
 
@@ -39,11 +40,8 @@ export default function HomePage() {
   const [loadedImageMap, setLoadedImageMap] = useState<Record<string, boolean>>({});
   const [heroProductSlideIndex, setHeroProductSlideIndex] = useState(0);
   const [activeProductIndex, setActiveProductIndex] = useState(0);
-  const [serviceStatsVisible, setServiceStatsVisible] = useState(false);
   const [c20LiteVisible, setC20LiteVisible] = useState(false);
-  const [serviceStatsCount, setServiceStatsCount] = useState({ groups: 0, support: 0 });
   const c20LiteRef = useRef<HTMLElement>(null);
-  const serviceStatsRef = useRef<HTMLDivElement>(null);
   const markImageLoaded = useCallback((src: string) => {
     setLoadedImageMap((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
   }, []);
@@ -143,6 +141,7 @@ export default function HomePage() {
       : "text-xs uppercase tracking-[0.3em] text-slate-600";
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setHeroProductSlideIndex((current) => (current + 1) % heroProductSlides.length);
     }, 4600);
@@ -150,30 +149,13 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => {
       setActiveProductIndex((current) => (current + 1) % productShowcase.length);
     }, 2800);
 
     return () => window.clearInterval(timer);
   }, [productShowcase.length]);
-
-  useEffect(() => {
-    const node = serviceStatsRef.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setServiceStatsVisible(entry.isIntersecting);
-        if (!entry.isIntersecting) {
-          setServiceStatsCount({ groups: 0, support: 0 });
-        }
-      },
-      { threshold: 0.45 }
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     const node = c20LiteRef.current;
@@ -188,39 +170,11 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!serviceStatsVisible) {
-      return;
-    }
-
-    let frame = 0;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame = window.requestAnimationFrame(() => {
-        setServiceStatsCount({ groups: 5, support: 24 });
-      });
-      return () => window.cancelAnimationFrame(frame);
-    }
-    const start = performance.now();
-    const duration = 520;
-    const tick = (now: number) => {
-      const progress = Math.min((now - start) / duration, 1);
-      setServiceStatsCount({
-        groups: Math.round(progress * 5),
-        support: Math.round(progress * 24),
-      });
-      if (progress < 1) frame = window.requestAnimationFrame(tick);
-    };
-
-    frame = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frame);
-  }, [serviceStatsVisible]);
-
 const seoContent = useMemo(
     () =>
       lang === "th"
       ? {
-          h1: "CpiPOS ระบบ POS สำหรับร้านค้าและร้านอาหาร บน Android",
+          h1: "CpiPOS และโซลูชันดิจิทัล เพื่อธุรกิจของคุณ",
           sections: [
             {
               h2: "CUTTING POINT INNOVATION CO., LTD.",
@@ -293,7 +247,7 @@ const seoContent = useMemo(
         }
       : lang === "lo"
         ? {
-            h1: "CpiPOS — ລະບົບ POS ສຳລັບຮ້ານຄ້າ ແລະ ຮ້ານອາຫານເທິງ Android",
+            h1: "CpiPOS ແລະໂຊລູຊັນດິຈິຕອນ ສຳລັບທຸລະກິດ",
             sections: [
               {
                 h2: "CUTTING POINT INNOVATION CO., LTD.",
@@ -327,7 +281,7 @@ const seoContent = useMemo(
             ],
           }
         : {
-          h1: "CpiPOS — Android POS for restaurants and retail stores",
+          h1: "CpiPOS & digital solutions for your business",
           sections: [
             {
               h2: "CUTTING POINT INNOVATION CO., LTD.",
@@ -563,32 +517,43 @@ const seoContent = useMemo(
               </h1>
               <div className="mt-5 h-1 w-32 rounded-full bg-[linear-gradient(90deg,#149bff_0%,#25d18a_58%,#ffd166_100%)] shadow-[0_0_28px_rgba(37,209,138,0.28)]" />
               <p className="mt-6 max-w-xl text-lg font-semibold leading-snug text-white sm:text-xl lg:text-2xl">
-                {copy.hero.subtitle}
+                {lang === "th"
+                  ? "ระบบ POS ค้าปลีก–ค้าส่ง ร้านอาหาร รีไซเคิล และบริการพัฒนาซอฟต์แวร์ให้เหมาะกับธุรกิจจริง"
+                  : lang === "lo"
+                    ? "ລະບົບ POS ຂາຍຍ່ອຍ–ຂາຍສົ່ງ ຮ້ານອາຫານ ຣີໄຊເຄິນ ແລະບໍລິການພັດທະນາຊອບແວ"
+                    : "Retail and wholesale POS, restaurants, recycling, and software development tailored to real businesses."}
               </p>
               <p className="mt-4 max-w-xl text-sm font-medium leading-7 text-slate-100 sm:text-base">
-                {copy.hero.trust}
+                {lang === "th"
+                  ? "จากการลงพื้นที่จริง สู่การพัฒนาระบบและดูแลการใช้งานร่วมกับผู้ประกอบการ"
+                  : lang === "lo"
+                    ? "ຈາກການລົງພື້ນທີ່ຈິງ ສູ່ການພັດທະນາແລະດູແລລະບົບ"
+                    : "From fieldwork to system development and ongoing support for business owners."}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Link
-                  href="/trial/pos"
+                  href="/trial/pos?utm_source=website&utm_medium=homepage&utm_campaign=cpipos_inbound&utm_content=hero_trial"
                   className="inline-flex items-center justify-center rounded-xl bg-[#0a91ff] px-5 py-3 text-sm font-extrabold text-white shadow-[0_16px_34px_rgba(10,145,255,0.28)] transition hover:bg-[#087fdc]"
                 >
                   {copy.hero.primaryCta}
                 </Link>
                 <a
-                  href="#main-services"
+                  href="#corporate-solutions"
                   className="inline-flex items-center justify-center rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur transition hover:bg-white/15"
                 >
-                  {copy.hero.secondaryCta}
+                  {lang === "th" ? "ดูโซลูชันทั้งหมด" : lang === "lo" ? "ເບິ່ງໂຊລູຊັນ" : "Explore solutions"}
                 </a>
                 <Link
                   href="/contact?utm_source=website&utm_medium=homepage&utm_campaign=cpipos_inbound&utm_content=hero_contact"
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-emerald-300/60 bg-emerald-400/15 px-5 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-400/25"
                 >
-                  {lang === "th" ? "สอบถามทีมงานเรื่อง POS" : lang === "lo" ? "ສອບຖາມທີມງານ POS" : "Ask our POS team"}
+                  {lang === "th" ? "ปรึกษาทีมงาน CPI" : lang === "lo" ? "ສອບຖາມທີມງານ POS" : "Talk to the CPI team"}
                 </Link>
               </div>
               <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-cyan-100">
+                <a href="#cpipos-field-gallery" className="underline underline-offset-4 hover:text-white">
+                  {lang === "th" ? "ชมผลงานจริง" : lang === "lo" ? "ເບິ່ງຜົນງານຈິງ" : "See real fieldwork"}
+                </a>
                 <Link href="/downloads#android" className="underline underline-offset-4 hover:text-white">
                   {lang === "th" ? "ดาวน์โหลด POS สำหรับ Android" : lang === "lo" ? "ດາວໂຫຼດ POS Android" : "Download Android POS"}
                 </Link>
@@ -644,6 +609,7 @@ const seoContent = useMemo(
             </div>
           </div>
         </section>
+        <CorporateShowcase />
         <section id="seo" className="bg-white py-20 md:py-24">
           <div className="mx-auto w-full max-w-6xl px-6">
             {seoContent.sections.slice(0, 1).map((section) => (
@@ -767,18 +733,6 @@ const seoContent = useMemo(
               </p>
             </div>
 
-            <div ref={serviceStatsRef} className="mx-auto flex max-w-5xl items-center justify-center gap-10 border-y border-slate-200/80 bg-white/45 py-7 text-center backdrop-blur-sm md:gap-16">
-              <div>
-                <p className="font-[var(--font-heading)] text-4xl font-semibold text-slate-950 md:text-5xl">{serviceStatsCount.groups}+</p>
-                <p className="mt-2 text-sm text-slate-500">{lang === "th" ? "กลุ่มบริการหลัก" : "Core service groups"}</p>
-              </div>
-              <div className="h-16 w-px bg-slate-200" />
-              <div>
-                <p className="font-[var(--font-heading)] text-4xl font-semibold text-slate-950 md:text-5xl">{serviceStatsCount.support}/7</p>
-                <p className="mt-2 text-sm text-slate-500">{lang === "th" ? "พร้อมดูแลระบบ" : "Support ready"}</p>
-              </div>
-            </div>
-
             <div className="relative mx-auto mt-12 h-[min(96vw,800px)] min-h-[440px] w-full overflow-hidden md:h-[830px]">
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent" />
               <div className="product-showcase-stage relative h-full">
@@ -845,48 +799,6 @@ const seoContent = useMemo(
           </div>
         </section>
 
-        <section id="cpipos-field-gallery" className="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white py-14 md:py-20">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-              <div className="max-w-3xl">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">CpiPOS · Field Stories</p>
-                <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl">
-                  {lang === "th" ? "ภาพบรรยากาศลงพื้นที่ CpiPOS จากร้านค้าจริง" : lang === "lo" ? "ຮູບພາບການລົງພື້ນທີ່ CpiPOS ໃນຮ້ານຄ້າຈິງ" : "CpiPOS in real shops: field stories"}
-                </h2>
-                <p className="mt-4 text-base leading-8 text-slate-600">
-                  {lang === "th"
-                    ? "ชมภาพกิจกรรมแนะนำ สาธิต และทดลองใช้งานระบบขายหน้าร้านกับอุปกรณ์จริง พร้อมเรื่องราวจากการลงพื้นที่"
-                    : lang === "lo"
-                      ? "ຊົມຮູບພາບການແນະນຳ ສາທິດ ແລະທົດລອງໃຊ້ງານລະບົບ POS ໃນຮ້ານຄ້າ"
-                      : "Photos from on-site introductions, demos, and hands-on POS use with real equipment."}
-                </p>
-              </div>
-              <Link href="/pos-installations" className="inline-flex shrink-0 items-center justify-center rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">
-                {lang === "th" ? "ชมภาพผลงานทั้ง 15 ภาพ" : lang === "lo" ? "ເບິ່ງຮູບພາບທັງ 15 ຮູບ" : "View all 15 field photos"}
-              </Link>
-            </div>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {[
-                { src: "/pos-installations/field-01.webp", alt: "การสาธิต CpiPOS บนแท็บเล็ต ณ ร้านจำหน่ายผลไม้" },
-                { src: "/pos-installations/field-04.webp", alt: "เจ้าหน้าที่ใช้งานอุปกรณ์ขายหน้าร้านและเครื่องอ่านบาร์โค้ด" },
-                { src: "/pos-installations/field-19.webp", alt: "การลงพื้นที่สาธิตระบบขายหน้าร้านและจอ POS" },
-              ].map((photo) => (
-                <Link key={photo.src} href="/pos-installations" aria-label={photo.alt} className="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={1280}
-                    height={900}
-                    unoptimized
-                    loading="lazy"
-                    sizes="(min-width: 640px) 33vw, 100vw"
-                    className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                  />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
         <section id="features" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFFFF_0%,#F7FBFF_42%,#FFFFFF_100%)] py-16 sm:py-20 md:py-24">
           <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-slate-50/90 via-white/70 to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-20 bg-gradient-to-r from-slate-50/85 to-transparent md:w-32" />

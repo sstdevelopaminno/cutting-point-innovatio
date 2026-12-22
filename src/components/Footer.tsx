@@ -48,7 +48,7 @@ export default function Footer({
   const lineHref =
     process.env.NEXT_PUBLIC_LINE_URL ||
     (lineId ? `https://line.me/R/ti/p/${lineId}` : "https://lin.ee/z8qLGjU");
-  const facebookHref = process.env.NEXT_PUBLIC_FACEBOOK_URL || undefined;
+  const facebookHref = process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/cpipos";
   const iconTileBaseClass =
     "inline-flex h-11 w-11 items-center justify-center rounded-[6px] text-white transition-transform hover:scale-105";
 
@@ -61,23 +61,14 @@ export default function Footer({
           </p>
           <p className="mt-3 max-w-md text-sm text-slate-400">{note}</p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            {facebookHref ? (
-              <a
-                href={facebookHref}
-                aria-label="Facebook"
-                className={`${iconTileBaseClass} bg-[#5a73b9]`}
-              >
-                <FacebookIcon className="h-5 w-5" />
-              </a>
-            ) : (
-              <div
-                aria-label="Facebook"
-                className={`${iconTileBaseClass} bg-[#5a73b9] opacity-60`}
-                title="Set NEXT_PUBLIC_FACEBOOK_URL to enable"
-              >
-                <FacebookIcon className="h-5 w-5" />
-              </div>
-            )}
+            <a
+              href={facebookHref}
+              aria-label="Facebook"
+              className={`${iconTileBaseClass} bg-[#5a73b9]`}
+            >
+              <FacebookIcon className="h-5 w-5" />
+            </a>
+
             <a
               href={`tel:${phone.replace(/\\s+/g, "")}`}
               aria-label="Call"
@@ -153,7 +144,7 @@ export default function Footer({
         <Link href="/templates/ecommerce" className="hover:text-white">เว็บไซต์ร้านค้าออนไลน์ / Ecommerce</Link>
       </nav>
       <div className="border-t border-white/10 py-4 text-center text-xs text-slate-500">
-        2026 CUTTING POINT INNOVATION CO., LTD.. All rights reserved.
+        2026 CUTTING POINT INNOVATION CO., LTD. All rights reserved.
       </div>
     </footer>
   );

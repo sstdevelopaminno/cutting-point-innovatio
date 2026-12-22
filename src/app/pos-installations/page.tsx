@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import StructuredData from "@/components/StructuredData";
+import Image from "next/image";
+import { retailFieldPhotos } from "@/lib/retail-field-stories";
+import { getRequestedLocale } from "@/lib/locale";
 
 const baseUrl = "https://www.cuttingpointinnovation.com";
 
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
     description: "ภาพและเรื่องราวการแนะนำระบบขายหน้าร้าน CpiPOS ให้ธุรกิจจริง",
     url: `${baseUrl}/pos-installations`,
     type: "website",
-    images: [{ url: "/pos-installations/field-01.webp", alt: "ภาพกิจกรรมแนะนำ CpiPOS ณ ร้านค้าจริง" }],
+    images: [{ url: retailFieldPhotos[0].src, alt: retailFieldPhotos[0].caption.th }],
   },
   robots: { index: true, follow: true },
 };
@@ -54,10 +57,16 @@ const stories = [
   },
 ];
 
-export default function PosInstallationsPage() {
+export default async function PosInstallationsPage() {
+  const lang = await getRequestedLocale();
+  const latest = {
+    th: { heading: "ผลงานล่าสุด · CpiPOS ค้าปลีก–ค้าส่ง", description: "ตั้งแต่ตรวจข้อมูลสินค้าและสต๊อก ไปจนถึงจัดเตรียมเครื่อง POS และแนะนำการใช้งานที่ร้านจริง", previous: "อัลบั้มลงพื้นที่ก่อนหน้า", all: "ดูภาพเต็ม" },
+    en: { heading: "Latest fieldwork · CpiPOS retail & wholesale", description: "On-site product checks, POS equipment preparation and hands-on guidance.", previous: "Earlier field stories", all: "View full photo" },
+    lo: { heading: "ຜົນງານລ່າສຸດ · CpiPOS ຂາຍຍ່ອຍ–ຂາຍສົ່ງ", description: "ກວດສິນຄ້າ ຈັດກຽມເຄື່ອງ POS ແລະແນະນຳການໃຊ້ງານໃນຮ້ານ.", previous: "ອະລະບ້ຳກ່ອນໜ້າ", all: "ເບິ່ງຮູບເຕັມ" },
+  }[lang];
   return (
     <>
-      <StructuredData locale="th" breadcrumbs={[
+      <StructuredData locale={lang} breadcrumbs={[
         { name: "หน้าแรก", item: `${baseUrl}/` },
         { name: "ระบบ POS", item: `${baseUrl}/pos` },
         { name: "ผลงานลงพื้นที่", item: `${baseUrl}/pos-installations` },
@@ -71,6 +80,23 @@ export default function PosInstallationsPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/trial/pos?utm_source=website&utm_medium=field_stories&utm_campaign=cpipos_trial" className="rounded-full bg-blue-600 px-6 py-3 text-sm font-bold text-white hover:bg-blue-700">ทดลองใช้ฟรี 7 วัน</Link>
               <Link href="/contact?utm_source=website&utm_medium=field_stories&utm_campaign=cpipos_contact" className="rounded-full border border-blue-300 px-6 py-3 text-sm font-bold text-blue-800 hover:bg-blue-50">สอบถามการติดตั้งและอุปกรณ์</Link>
+            </div>
+          </div>
+        </section>
+        <section id="latest-fieldwork" className="scroll-mt-24 border-b border-slate-200 bg-white py-12 sm:py-16">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+            <p className="text-sm font-bold text-blue-700">{retailFieldPhotos.length} {lang === "th" ? "ภาพใหม่" : lang === "lo" ? "ຮູບໃໝ່" : "new photos"}</p>
+            <h2 className="mt-3 text-3xl font-black leading-tight text-slate-950 sm:text-4xl">{latest.heading}</h2>
+            <p className="mt-4 max-w-3xl leading-8 text-slate-600">{latest.description}</p>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {retailFieldPhotos.map((photo) => (
+                <figure key={photo.src} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                  <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={`${latest.all}: ${photo.caption[lang]}`} className="group block overflow-hidden focus-visible:outline-2 focus-visible:outline-blue-600">
+                    <Image src={photo.src} alt={photo.caption[lang]} width={1536} height={864} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-video w-full object-cover transition motion-safe:group-hover:scale-105" />
+                  </a>
+                  <figcaption className="p-4 text-sm font-medium leading-6 text-slate-700">{photo.caption[lang]}</figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
@@ -88,7 +114,7 @@ export default function PosInstallationsPage() {
           </div>
         </section>
         <section className="mx-auto max-w-6xl px-6 pb-16" aria-labelledby="field-gallery-heading">
-          <h2 id="field-gallery-heading" className="text-3xl font-black">ภาพบรรยากาศจากการลงพื้นที่จริง</h2>
+          <h2 id="field-gallery-heading" className="text-3xl font-black">{latest.previous} · {gallery.length} {lang === "th" ? "ภาพ" : lang === "lo" ? "ຮູບ" : "photos"}</h2>
           <p className="mt-3 text-slate-600">ภาพจากการแนะนำ สาธิต และทดลองใช้งานอุปกรณ์ POS ในสถานที่จริง</p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {gallery.map((photo, index) => (

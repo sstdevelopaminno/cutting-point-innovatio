@@ -49,6 +49,8 @@ jobs:
         run: node scripts/verify-public-news.mjs
       - name: Public service status fixtures
         run: node --test scripts/verify-public-service-status.mjs
+      - name: Retail fieldwork gallery contract
+        run: node scripts/verify-retail-field-stories.mjs
       - name: Production build
         run: |
           set -euo pipefail

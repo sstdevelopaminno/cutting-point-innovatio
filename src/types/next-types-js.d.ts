@@ -79,6 +79,13 @@ declare module "lucide-react" {
   type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
   export const ArrowRight: Icon;
+  export const ArrowUpRight: Icon;
+  export const Camera: Icon;
+  export const Handshake: Icon;
+  export const MonitorCog: Icon;
+  export const Recycle: Icon;
+  export const Store: Icon;
+  export const Utensils: Icon;
   export const Award: Icon;
   export const BarChart3: Icon;
   export const Bot: Icon;
