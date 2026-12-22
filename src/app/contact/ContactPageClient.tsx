@@ -41,9 +41,29 @@ function FacebookMark({ className }: { className?: string }) {
   );
 }
 
-export default function ContactPageClient() {
+const topicOptions = {
+  general: { th: "สอบถามทั่วไป", en: "General enquiry", lo: "ສອບຖາມທົ່ວໄປ" },
+  pos: { th: "CpiPOS ค้าปลีก–ค้าส่ง / ติดตั้ง", en: "CpiPOS retail & wholesale / installation", lo: "CpiPOS ຂາຍຍ່ອຍ–ຂາຍສົ່ງ / ຕິດຕັ້ງ" },
+  restaurant: { th: "CpiPOS ร้านอาหาร / Custom", en: "CpiPOS restaurant / custom", lo: "CpiPOS ຮ້ານອາຫານ / Custom" },
+  recycling: { th: "CpiPOS รีไซเคิล", en: "CpiPOS recycling", lo: "CpiPOS ຣີໄຊເຄິນ" },
+  software: { th: "พัฒนาเว็บไซต์และซอฟต์แวร์", en: "Website & software development", lo: "ພັດທະນາເວັບໄຊ ແລະຊອບແວ" },
+  partnership: { th: "พันธมิตรทางธุรกิจ / ผู้จัดจำหน่าย", en: "Business partnership / distributor", lo: "ຮ່ວມທຸລະກິດ / ຜູ້ຈຳໜ່າຍ" },
+  support: { th: "ช่วยเหลือการใช้งาน", en: "Technical support", lo: "ຊ່ວຍເຫຼືອການໃຊ້ງານ" },
+} as const;
+type ContactTopic = keyof typeof topicOptions;
+
+const topicCopy = {
+  th: { label: "เรื่องที่ต้องการติดต่อ", privacy: "ข้อมูลนี้ใช้สำหรับติดต่อกลับเกี่ยวกับเรื่องที่คุณสอบถาม กรุณาอย่ากรอกรหัสผ่าน ข้อมูลบัตรหรือข้อมูลการชำระเงิน", partnership: "สนใจร่วมธุรกิจกับ CPI? เลือกหัวข้อพันธมิตรและแจ้งรูปแบบความร่วมมือที่สนใจได้เลย", error: "ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่ หรือติดต่อผ่าน LINE / โทรศัพท์", short: "กรุณาระบุรายละเอียดอย่างน้อย 5 ตัวอักษร", sendMessage: "ส่งข้อความ", fallback: "ติดต่อผ่าน LINE" },
+  en: { label: "Enquiry topic", privacy: "We use this information to follow up on your enquiry. Do not include passwords, card or payment details.", partnership: "Interested in working with CPI? Choose the partnership topic and describe your proposed collaboration.", error: "Unable to send your request. Please retry or contact us via LINE or phone.", short: "Enter at least 5 characters describing your enquiry.", sendMessage: "Send a message", fallback: "Contact via LINE" },
+  lo: { label: "ຫົວຂໍ້ທີ່ຕ້ອງການຕິດຕໍ່", privacy: "ໃຊ້ຂໍ້ມູນນີ້ເພື່ອຕິດຕໍ່ກັບ ກະລຸນາຢ່າກອກລະຫັດຜ່ານ ຫຼືຂໍ້ມູນການຊຳລະເງິນ.", partnership: "ສົນໃຈຮ່ວມທຸລະກິດກັບ CPI? ເລືອກຫົວຂໍ້ການຮ່ວມງານ ແລະບອກຮູບແບບທີ່ສົນໃຈ.", error: "ສົ່ງຂໍ້ມູນບໍ່ສຳເລັດ ກະລຸນາລອງໃໝ່ ຫຼືຕິດຕໍ່ຜ່ານ LINE / ໂທລະສັບ.", short: "ກະລຸນາລະບຸລາຍລະອຽດຢ່າງໜ້ອຍ 5 ຕົວອັກສອນ.", sendMessage: "ສົ່ງຂໍ້ຄວາມ", fallback: "ຕິດຕໍ່ຜ່ານ LINE" },
+} as const;
+
+export default function ContactPageClient({ initialTopic = "general" }: { initialTopic?: ContactTopic }) {
   const { lang } = useLang();
   const copy = getCopy(lang);
+  const topicText = topicCopy[lang];
+  const [topic, setTopic] = useState<ContactTopic>(initialTopic);
+  const messagePrefix = topic === "general" ? "" : `[หัวข้อ / Topic: ${topicOptions[topic].th} | ${topicOptions[topic].en}]\n`;
   const REQUEST_TIMEOUT_MS = 15_000;
 
   const text =
@@ -196,6 +216,12 @@ export default function ContactPageClient() {
     event.preventDefault();
     if (submitInFlightRef.current || status === "loading") return;
 
+    if (formData.message.trim().length < 5 || formData.message.length + messagePrefix.length > 2000) {
+      setStatus("error");
+      setErrorMessage(formData.message.trim().length < 5 ? topicText.short : topicText.error);
+      return;
+    }
+
     submitInFlightRef.current = true;
     trackGaEvent("contact_submit_attempt", { locale: lang, page: "contact_hub" });
     setStatus("loading");
@@ -218,7 +244,7 @@ export default function ContactPageClient() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, locale: lang }),
+        body: JSON.stringify({ ...formData, message: messagePrefix + formData.message, locale: lang }),
         signal: controller.signal,
       });
       const data = await response.json().catch(() => null);
@@ -259,10 +285,8 @@ export default function ContactPageClient() {
       const message = isAbort
         ? lang === "th"
           ? "การเชื่อมต่อใช้เวลานานเกินไป กรุณาลองใหม่อีกครั้ง"
-          : "Request timed out. Please try again."
-        : error instanceof Error
-          ? error.message
-          : "Submission failed. Please try again.";
+          : lang === "lo" ? "ການເຊື່ອມຕໍ່ໃຊ້ເວລາດົນເກີນໄປ ກະລຸນາລອງໃໝ່." : "Request timed out. Please try again."
+        : topicText.error;
 
       trackGaEvent("contact_submit_error", { locale: lang, page: "contact_hub" });
       setErrorMessage(message);
@@ -336,6 +360,7 @@ export default function ContactPageClient() {
               <SimpleIcon className="h-4 w-4" path="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
               {text.addFriend}
             </a>
+            <a href="#contact-form" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-blue-200 bg-white px-5 py-3 text-sm font-bold text-blue-800 hover:bg-blue-50">{topicText.sendMessage}</a>
             <a
               href={TRIAL_URL}
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800"
@@ -412,11 +437,12 @@ export default function ContactPageClient() {
           </div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-card-soft sm:p-8">
+            <div id="contact-form" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 shadow-card-soft sm:p-8">
               <h2 className="font-[var(--font-heading)] text-2xl font-semibold text-slate-950">
                 {text.formTitle}
               </h2>
               <p className="mt-2 text-sm text-slate-600">{text.formDesc}</p>
+              {topic === "partnership" ? <p className="mt-4 rounded-xl bg-blue-50 p-3 text-sm leading-6 text-blue-900">{topicText.partnership}</p> : null}
 
               <form
                 className="mt-6 space-y-4"
@@ -424,11 +450,18 @@ export default function ContactPageClient() {
                 onFocusCapture={setStartedAtIfMissing}
               >
                 <div>
+                  <label className={formLabelClass} htmlFor="contact-topic">{topicText.label}</label>
+                  <select id="contact-topic" value={topic} onChange={(event) => setTopic(event.target.value as ContactTopic)} className="mt-2 w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-700 focus:border-blue-500">
+                    {Object.entries(topicOptions).map(([value, labels]) => <option key={value} value={value}>{labels[lang]}</option>)}
+                  </select>
+                </div>
+                <div>
                   <label className={formLabelClass} htmlFor="contact-name">
                     {copy.contact.name}
                   </label>
                   <input
                     id="contact-name"
+                    autoComplete="name"
                     type="text"
                     required
                     maxLength={120}
@@ -451,6 +484,7 @@ export default function ContactPageClient() {
                     </label>
                     <input
                       id="contact-phone"
+                      autoComplete="tel"
                       type="tel"
                       required
                       maxLength={50}
@@ -471,6 +505,7 @@ export default function ContactPageClient() {
                     </label>
                     <input
                       id="contact-email"
+                      autoComplete="email"
                       type="email"
                       maxLength={120}
                       className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-blue-500"
@@ -494,7 +529,8 @@ export default function ContactPageClient() {
                     id="contact-message"
                     required
                     rows={5}
-                    maxLength={2000}
+                    minLength={5}
+                    maxLength={2000 - messagePrefix.length}
                     className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-blue-500"
                     value={formData.message}
                     onChange={(event) =>
@@ -520,6 +556,7 @@ export default function ContactPageClient() {
                   }
                 />
 
+                <p className="text-xs leading-6 text-slate-600">{topicText.privacy}</p>
                 <button
                   type="submit"
                   className={submitClass}
@@ -530,12 +567,13 @@ export default function ContactPageClient() {
                 </button>
 
                 {status === "error" ? (
-                  <p className="text-sm text-rose-600">
+                  <p role="alert" className="text-sm text-rose-600">
                     {errorMessage ||
                       (lang === "th"
                         ? "ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
                         : "Submission failed. Please try again.")}
                     {isDev && debugRequestId ? ` (requestId: ${debugRequestId})` : ""}
+                    {" "}<a href={LINE_URL} target="_blank" rel="noreferrer" className="font-semibold underline">{topicText.fallback}</a>
                   </p>
                 ) : null}
                 {status === "success" && leadRef ? (
