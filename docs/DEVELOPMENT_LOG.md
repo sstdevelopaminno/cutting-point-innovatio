@@ -388,3 +388,8 @@ This file records documentation-first development notes for the Cutting Point Te
 - Single active 16:9 responsive image, seven-second rotation, manual selection/pause controls, reduced-motion support, and localized captions. Retained hero CTAs and campaign attribution; no paid advertising, account/analytics configuration, database, API, installer or pricing changes.
 - Converted the hero background and C20 Lite art to WebP. Combined referenced hero/C20 source image bytes reduced from 8,690,516 to 522,820 (94.0%); this is an asset comparison, not a measured field Core Web Vitals improvement.
 - Refined homepage descriptions to include the supported Android/Windows device options. Existing canonical and real-work social preview retained. Analytics and Search Console report access blocked by the connected-account quota; did not disconnect accounts or purchase an upgrade.
+
+## 2026-12-23 — Integrated photographic hero refinement
+- Owner requested a modern, seamless right-side hero rather than the separate rectangular photo card. Removed the opaque card, numbered caption bar and heavy border. Integrated the real photographs with the existing dark blue technology background using gradient edge masks, soft blue illumination, angled light accents and restrained slide transitions.
+- Replaced the dark multi-device slide with a brighter previously approved tablet inventory photo, optimized as WebP and shown first. Retained three other genuine installation photos, privacy masks, accessible slide/pause controls and reduced-motion support. Only the active photo loads initially.
+- Kept all navigation, texts/CTAs on the left, C20 Lite placement, customer logos, POS posters, pricing, tracking, database, and APKs unchanged.

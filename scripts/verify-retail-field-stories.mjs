@@ -132,3 +132,16 @@ for (const path of ["public/home-hero/hero-bg-tech-banner.webp", "public/product
   assert.equal(readFileSync(path).subarray(8, 12).toString(), "WEBP");
 }
 console.log("PASS: four real field photographs, accessible controls, C20 Lite directly under the company introduction, optimized WebP art.");
+
+// Seamless photographic hero: no opaque rectangular image card or footer.
+const fieldMarkup = home.slice(home.indexOf('id="hero-fieldwork"'), home.indexOf('id="seo"'));
+const globalCss = readFileSync("src/app/globals.css", "utf8");
+assert.ok(fieldMarkup.includes('className="hero-field-photo"'));
+assert.ok(fieldMarkup.includes('hero-field-edge-top') && fieldMarkup.includes('hero-field-edge-bottom'));
+assert.ok(fieldMarkup.includes('hero-field-caption'));
+assert.ok(!fieldMarkup.includes('rounded-2xl border') && !fieldMarkup.includes('bg-[#071528]'));
+assert.ok(globalCss.includes('mask-composite: intersect'));
+assert.ok(globalCss.includes('@media (prefers-reduced-motion: reduce)'));
+assert.equal(heroPhotos[0], "/home-hero/field/tablet-catalog.webp", "bright genuine fieldwork shown first");
+assert.ok(!heroPhotos.includes("/home-hero/field/multi-device.webp"), "retire dark multi-device picture from rotating hero");
+console.log("PASS: integrated hero photograph, gradient edge mask, luminous accents, compact controls and reduced-motion behavior.");

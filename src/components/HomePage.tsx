@@ -18,6 +18,10 @@ const featureIcons = [ShieldCheck, Sparkles, Award, Layers];
 
 const heroFieldSlides = [
   {
+    src: "/home-hero/field/tablet-catalog.webp",
+    caption: { th: "จัดการสินค้าและตรวจสอบสต็อกด้วย CpiPOS", en: "Product and inventory management with CpiPOS", lo: "ຈັດການສິນຄ້າແລະກວດສອບສະຕັອກດ້ວຍ CpiPOS" },
+  },
+  {
     src: "/home-hero/field/retail-checkout.webp",
     caption: { th: "ติดตั้งระบบ POS หน้าร้านค้าปลีก–ค้าส่ง", en: "Retail and wholesale checkout installation", lo: "ຕິດຕັ້ງ POS ຮ້ານຂາຍຍ່ອຍ–ຂາຍສົ່ງ" },
   },
@@ -28,10 +32,6 @@ const heroFieldSlides = [
   {
     src: "/home-hero/field/onsite-guidance.webp",
     caption: { th: "แนะนำการใช้งานระบบ ณ สถานที่จริง", en: "On-site POS training and support", lo: "ແນະນຳການໃຊ້ POS ໃນສະຖານທີ່ຈິງ" },
-  },
-  {
-    src: "/home-hero/field/multi-device.webp",
-    caption: { th: "ใช้งาน CpiPOS บนคอมพิวเตอร์และแท็บเล็ต", en: "CpiPOS on a desktop and tablet", lo: "ໃຊ້ CpiPOS ໃນຄອມພິວເຕີແລະແທັບເລັດ" },
   },
 ] as const;
 
@@ -547,58 +547,64 @@ const seoContent = useMemo(
 
             <div
               id="hero-fieldwork"
-              className="relative min-w-0 self-center"
+              className="hero-fieldwork relative min-w-0 self-center"
               aria-label={lang === "th" ? "ภาพผลงานติดตั้งจริง" : lang === "lo" ? "ຮູບຜົນງານຕິດຕັ້ງຈິງ" : "Real installation photos"}
               onPointerEnter={() => setHeroInteracting(true)}
               onPointerLeave={() => setHeroInteracting(false)}
               onFocusCapture={() => setHeroInteracting(true)}
               onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setHeroInteracting(false); }}
             >
-              <figure className="overflow-hidden rounded-2xl border border-sky-200/25 bg-[#071528] shadow-[0_22px_64px_rgba(0,0,0,0.35)]">
-                <div className="relative aspect-video w-full bg-slate-950">
-                  <Image
-                    key={heroSlide.src}
-                    src={heroSlide.src}
-                    alt={heroSlide.caption[lang]}
-                    width={1280}
-                    height={720}
-                    priority={heroSlideIndex === 0}
-                    sizes="(min-width: 1280px) 670px, (min-width: 1024px) 48vw, 94vw"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <figcaption className="flex min-h-[70px] flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5">
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-sky-300">
-                      {lang === "th" ? "ภาพจากการลงพื้นที่จริง" : lang === "lo" ? "ຮູບຈາກການລົງພື້ນທີ່ຈິງ" : "Real on-site work"}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-white">{heroSlide.caption[lang]}</p>
+              <figure className="relative m-0">
+                <div className="hero-field-visual">
+                  <div className="hero-field-glow" aria-hidden="true" />
+                  <div className="hero-field-photo">
+                    <Image
+                      key={heroSlide.src}
+                      src={heroSlide.src}
+                      alt={heroSlide.caption[lang]}
+                      width={1280}
+                      height={720}
+                      priority={heroSlideIndex === 0}
+                      sizes="(min-width: 1280px) 760px, (min-width: 1024px) 53vw, 96vw"
+                      className="hero-field-image h-full w-full object-cover"
+                    />
                   </div>
-                  <span className="text-xs tabular-nums text-slate-300">{heroSlideIndex + 1} / {heroFieldSlides.length}</span>
+                  <div className="hero-field-edge hero-field-edge-top" aria-hidden="true" />
+                  <div className="hero-field-edge hero-field-edge-bottom" aria-hidden="true" />
+                  <div className="hero-field-spark hero-field-spark-top" aria-hidden="true" />
+                  <div className="hero-field-spark hero-field-spark-bottom" aria-hidden="true" />
+                </div>
+                <figcaption className="hero-field-footer">
+                  <div className="hero-field-caption min-w-0">
+                    <p className="text-xs font-semibold tracking-wide text-sky-300">
+                      {lang === "th" ? "ผลงานจากการลงพื้นที่จริง" : lang === "lo" ? "ຜົນງານຈາກການລົງພື້ນທີ່ຈິງ" : "Real on-site work"}
+                    </p>
+                    <p className="mt-1 text-sm font-semibold leading-relaxed text-white">{heroSlide.caption[lang]}</p>
+                  </div>
+                  <div className="hero-field-controls flex shrink-0 items-center justify-end gap-0.5">
+                    {heroFieldSlides.map((slide, index) => (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        aria-label={slide.caption[lang]}
+                        aria-pressed={index === heroSlideIndex}
+                        onClick={() => { setHeroSlideIndex(index); setHeroPlaying(false); }}
+                        className="group grid h-11 w-9 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky-300 sm:w-10"
+                      >
+                        <span className={`h-[3px] rounded-full transition-all duration-300 ${index === heroSlideIndex ? "w-7 bg-sky-300 shadow-[0_0_12px_#38bdf8]" : "w-3 bg-sky-200/45 group-hover:bg-sky-100"}`} />
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setHeroPlaying((playing) => !playing)}
+                      className="grid h-11 w-10 place-items-center rounded-full text-sky-100 transition hover:bg-sky-400/10 focus-visible:outline-2 focus-visible:outline-sky-300 motion-reduce:hidden"
+                      aria-label={heroPlaying ? (lang === "th" ? "หยุดสไลด์" : lang === "lo" ? "ຢຸດສະໄລດ໌" : "Pause slides") : (lang === "th" ? "เล่นสไลด์" : lang === "lo" ? "ຫຼິ້ນສະໄລດ໌" : "Play slides")}
+                    >
+                      <span aria-hidden="true" className="text-sm font-bold">{heroPlaying ? "Ⅱ" : "▶"}</span>
+                    </button>
+                  </div>
                 </figcaption>
               </figure>
-              <div className="mt-3 flex items-center justify-center gap-1.5">
-                {heroFieldSlides.map((slide, index) => (
-                  <button
-                    key={slide.src}
-                    type="button"
-                    aria-label={slide.caption[lang]}
-                    aria-pressed={index === heroSlideIndex}
-                    onClick={() => { setHeroSlideIndex(index); setHeroPlaying(false); }}
-                    className="grid h-10 w-10 place-items-center rounded-lg focus-visible:outline-2 focus-visible:outline-sky-300"
-                  >
-                    <span className={`h-2 rounded-full transition-all ${index === heroSlideIndex ? "w-7 bg-sky-400" : "w-2 bg-white/50"}`} />
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  onClick={() => setHeroPlaying((playing) => !playing)}
-                  className="ml-1 grid h-10 w-10 place-items-center rounded-lg bg-white/10 text-white focus-visible:outline-2 focus-visible:outline-sky-300 motion-reduce:hidden"
-                  aria-label={heroPlaying ? (lang === "th" ? "หยุดสไลด์" : lang === "lo" ? "ຢຸດສະໄລດ໌" : "Pause slides") : (lang === "th" ? "เล่นสไลด์" : lang === "lo" ? "ຫຼິ້ນສະໄລດ໌" : "Play slides")}
-                >
-                  <span aria-hidden="true" className="text-sm font-bold">{heroPlaying ? "Ⅱ" : "▶"}</span>
-                </button>
-              </div>
             </div>
           </div>
         </section>
