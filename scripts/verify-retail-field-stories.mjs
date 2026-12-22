@@ -148,3 +148,21 @@ assert.ok(globalCss.includes('@media (prefers-reduced-motion: reduce)'));
 assert.equal(heroPhotos[0], "/home-hero/field/tablet-catalog.webp", "bright genuine fieldwork shown first");
 assert.ok(!heroPhotos.includes("/home-hero/field/multi-device.webp"), "retire dark multi-device picture from rotating hero");
 console.log("PASS: integrated hero photograph, full-bleed layout, nested Safari-compatible edge fades, no visible captions, compact controls and reduced-motion behavior.");
+
+// Owner-supplied service artwork must be preserved uncropped as a full-width strip.
+const customBanner = home.slice(home.indexOf('id="custom-installation-banner"'), home.indexOf('id="c20-lite-pos"'));
+assert.ok(home.indexOf('id="seo"') < home.indexOf('id="custom-installation-banner"'));
+assert.ok(home.indexOf('id="custom-installation-banner"') < home.indexOf('id="c20-lite-pos"'));
+assert.equal([...home.matchAll(/id="custom-installation-banner"/g)].length, 1);
+const customArtwork = readFileSync("public/home-hero/custom-installation-banner.webp");
+assert.equal(customArtwork.subarray(0, 4).toString(), "RIFF");
+assert.equal(customArtwork.subarray(8, 12).toString(), "WEBP");
+assert.ok(customArtwork.length < 260_000, "compact supplied marketing artwork");
+assert.ok(customBanner.includes('src="/home-hero/custom-installation-banner.webp"'));
+assert.ok(customBanner.includes('href="/home-hero/custom-installation-banner.webp"'));
+assert.ok(customBanner.includes('width={1536}') && customBanner.includes('height={864}'));
+assert.ok(customBanner.includes('loading="lazy"') && customBanner.includes('unoptimized'));
+assert.ok(customBanner.includes('className="block h-auto w-full"') && !customBanner.includes('object-cover'));
+assert.ok(customBanner.includes('target="_blank"') && customBanner.includes('rel="noopener noreferrer"'));
+assert.ok(globalCss.includes('.custom-installation-banner::after'));
+console.log("PASS: full-width original Custom installation artwork below company intro and before C20 Lite; no crop and accessible full-size link.");
