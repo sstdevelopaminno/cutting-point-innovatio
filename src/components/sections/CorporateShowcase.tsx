@@ -65,7 +65,7 @@ const copy = {
 
 const solutions = [
   { icon: Store, href: "/pos", accent: "bg-blue-100 text-blue-700" },
-  { icon: Utensils, href: "/contact?utm_source=website&utm_medium=homepage&utm_campaign=cpipos_custom&utm_content=restaurant", accent: "bg-orange-100 text-orange-700" },
+  { icon: Utensils, href: "/contact?utm_source=website&utm_medium=homepage&utm_campaign=cpipos_custom&utm_content=restaurant#contact-form", accent: "bg-orange-100 text-orange-700" },
   { icon: Recycle, href: "/pos-recycling", accent: "bg-emerald-100 text-emerald-700" },
   { icon: MonitorCog, href: "/services", accent: "bg-indigo-100 text-indigo-700" },
 ];
@@ -116,7 +116,7 @@ export default function CorporateShowcase() {
             <Handshake className="mt-1 h-8 w-8 shrink-0 text-cyan-300" aria-hidden="true" />
             <div><h2 className="text-2xl font-black">{t.partner}</h2><p className="mt-2 max-w-3xl text-sm leading-7 text-slate-200">{t.partnerDetail}</p></div>
           </div>
-          <Link href="/contact?utm_source=website&utm_medium=homepage&utm_campaign=cpi_partnership&utm_content=field_showcase" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-blue-50">{t.contact}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link href="/contact?utm_source=website&utm_medium=homepage&utm_campaign=cpi_partnership&utm_content=field_showcase#contact-form" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-blue-50">{t.contact}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </div>
     </section>
