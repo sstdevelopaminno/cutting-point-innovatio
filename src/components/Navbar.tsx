@@ -105,19 +105,19 @@ export default function Navbar({
   const headerClass =
     "sticky top-0 z-50 w-full border-b border-white/10 bg-[#0c162a] text-white shadow-[0_6px_20px_rgba(2,6,23,0.18)]";
   const brandTitleClass =
-    "block whitespace-nowrap text-[15px] font-extrabold tracking-[0.08em] text-white sm:text-lg";
+    "block whitespace-nowrap text-[15px] font-extrabold tracking-[0.08em] text-white sm:text-lg lg:text-sm xl:text-base 2xl:text-lg";
   const brandSubtitleClass =
-    "hidden whitespace-nowrap text-[10px] font-semibold text-slate-300 sm:block sm:text-xs";
+    "hidden whitespace-nowrap text-[10px] font-semibold text-slate-300 sm:block sm:text-xs lg:hidden xl:block";
   const navClass =
-    "hidden items-center gap-6 text-sm font-medium text-slate-100 lg:flex xl:gap-8";
+    "hidden shrink-0 items-center gap-3 whitespace-nowrap text-sm font-medium text-slate-100 lg:flex xl:gap-4 2xl:gap-6";
   const navLinkClass =
-    "inline-flex items-center gap-1 transition-colors hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300";
+    "inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300";
   const iconButtonClass =
     "flex items-center justify-center rounded-full border border-white/25 bg-white/10 p-2 text-white shadow-sm transition hover:bg-white/20";
   const langButtonClass =
     "flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-white/20";
   const ctaClass =
-    `inline-flex items-center gap-2 rounded-full border border-white/30 bg-white px-2 py-2 text-slate-950 shadow-sm transition hover:bg-slate-100 md:px-4 md:py-2 md:text-xs md:font-semibold${isEnglishStyle ? " md:uppercase md:tracking-[0.18em]" : ""}`;
+    "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white text-slate-950 shadow-sm transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300";
   const onNavClick = (key: NavKey) => {
     if (key === "signup") {
       trackGaEvent("cpipos_signup_click", { location: "navbar", destination: "cpipos_it" });
@@ -225,8 +225,8 @@ export default function Navbar({
 
   return (
     <header className={headerClass}>
-      <div className="flex w-full items-center justify-between px-4 py-4 sm:px-6 lg:px-10 xl:px-14">
-        <Link href="/#top" className="flex min-w-0 items-center gap-2.5">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:gap-4 lg:px-5 xl:px-8 2xl:px-12">
+        <Link href="/#top" aria-label="CUTTING POINT INNOVATION" className="flex min-w-0 shrink-0 items-center gap-2.5">
           <Image
             src="/brand/logo-icon.png"
             alt="โลโก้บริษัท คัตติ้ง พอยท์ อินโนเวชั่น จำกัด"
@@ -238,7 +238,8 @@ export default function Navbar({
           <span className="min-w-0 leading-tight">
             <span className={brandTitleClass}>
               <span className="sm:hidden">CPInno</span>
-              <span className="hidden sm:inline">CUTTING POINT INNOVATION</span>
+              <span className="hidden sm:inline lg:hidden xl:inline">CUTTING POINT INNOVATION</span>
+              <span className="hidden lg:inline xl:hidden">CUTTING POINT<span className="block">INNOVATION</span></span>
             </span>
             <span className={brandSubtitleClass}>
               บริษัท คัตติ้ง พอยท์ อินโนเวชั่น จำกัด
@@ -524,7 +525,7 @@ export default function Navbar({
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 lg:gap-3">
           <div ref={mobileMenuRef} className="relative lg:hidden">
             <button
               type="button"
@@ -851,9 +852,8 @@ export default function Navbar({
             />
             {langCode}
           </button>
-          <a href={contactPhoneHref} className={ctaClass} aria-label={`${cta} ${contactPhone}`}>
-            <Phone className="h-4 w-4" />
-            <span className="hidden md:inline">{cta}</span>
+          <a href={contactPhoneHref} className={ctaClass} aria-label={`${cta} ${contactPhone}`} title={`${cta} ${contactPhone}`}>
+            <Phone className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
       </div>

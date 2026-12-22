@@ -609,7 +609,6 @@ const seoContent = useMemo(
             </div>
           </div>
         </section>
-        <CorporateShowcase />
         <section id="seo" className="bg-white py-20 md:py-24">
           <div className="mx-auto w-full max-w-6xl px-6">
             {seoContent.sections.slice(0, 1).map((section) => (
@@ -626,6 +625,7 @@ const seoContent = useMemo(
             ))}
           </div>
         </section>
+        <CorporateShowcase />
         {/*
         <section id="service-landing" className="bg-mist py-20">
           <div className="mx-auto w-full max-w-6xl px-6">

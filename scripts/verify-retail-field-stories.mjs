@@ -20,7 +20,7 @@ assert.equal([...album.matchAll(/src: "\/pos-installations\/field-\d+\.webp"/g)]
 assert.ok(album.includes('id="latest-fieldwork"'));
 assert.ok(album.includes("retailFieldPhotos.map"));
 assert.ok(home.includes("<CorporateShowcase />"));
-assert.ok(home.indexOf("<CorporateShowcase />") < home.indexOf('id="seo"'));
+assert.ok(home.indexOf('id="seo"') < home.indexOf("<CorporateShowcase />"), "company introduction follows banner, above fieldwork");
 assert.ok(showcase.includes("featuredRetailPhotos.map"));
 assert.ok(showcase.includes("/pos-installations#latest-fieldwork"));
 assert.ok(showcase.includes("cpi_partnership"));
@@ -44,3 +44,9 @@ assert.ok(contactForm.includes("2000 - messagePrefix.length"));
 assert.ok(contactForm.includes('autoComplete="tel"'));
 assert.ok(contactForm.includes('role="alert"'));
 console.log("PASS: localized portfolio + preserved contact route and topic contract.");
+
+const navbar = readFileSync("src/components/Navbar.tsx", "utf8");
+assert.ok(navbar.includes('className={ctaClass} aria-label='));
+assert.ok(!navbar.includes('<span className="hidden md:inline">{cta}</span>'), "top phone CTA is icon-only");
+assert.ok(navbar.includes('whitespace-nowrap text-sm font-medium text-slate-100'));
+console.log("PASS: company introduction placement and compact top phone CTA.");
