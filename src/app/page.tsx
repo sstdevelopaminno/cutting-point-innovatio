@@ -6,12 +6,12 @@ import { retailFieldPhotos } from "@/lib/retail-field-stories";
 const homeMetadata: Record<Locale, { title: string; description: string; ogLocale: string }> = {
   th: {
     title: "CpiPOS ระบบ POS ค้าปลีก–ค้าส่ง และซอฟต์แวร์ | Cutting Point Innovation",
-    description: "บริษัท คัตติ้ง พอยท์ อินโนเวชั่น จำกัด ผู้พัฒนา CpiPOS สำหรับค้าปลีก ค้าส่ง ร้านอาหาร และร้านรับซื้อของเก่า พร้อมบริการพัฒนาระบบและเว็บไซต์ ชมผลงานลงพื้นที่จริงและปรึกษาทีมงาน",
+    description: "บริษัท คัตติ้ง พอยท์ อินโนเวชั่น จำกัด ผู้พัฒนา CpiPOS สำหรับค้าปลีก ค้าส่ง ร้านอาหาร และร้านรับซื้อของเก่า รองรับอุปกรณ์ Android และ Windows ที่เข้ากันได้ พร้อมบริการพัฒนาระบบและเว็บไซต์ ชมผลงานจริงและปรึกษาทีมงาน",
     ogLocale: "th_TH",
   },
   en: {
     title: "Cutting Point Innovation | CpiPOS & business software",
-    description: "CpiPOS for retail, wholesale, restaurants and recycling, alongside website and custom software development. Explore our real on-site work and talk to our team.",
+    description: "CpiPOS for retail, wholesale, restaurants and recycling, on compatible Android and Windows devices, alongside website and custom software development. Explore our real on-site work and talk to our team.",
     ogLocale: "en_US",
   },
   lo: {

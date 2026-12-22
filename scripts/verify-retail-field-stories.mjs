@@ -109,3 +109,26 @@ assert.ok(posterShowcase.includes('cpi_marketpos_concept'));
 assert.ok(posterShowcase.includes('cpipos_contact'));
 assert.ok(posterShowcase.includes('#contact-form'));
 console.log("PASS: poster platform routes and existing contact/attribution contract.");
+
+// Real installation hero: single active image, responsive sizing, no old device carousel.
+const hero = home.slice(home.indexOf('const heroFieldSlides'), home.indexOf('export default function HomePage'));
+const heroPhotos = [...hero.matchAll(/src: "(\/home-hero\/field\/[^"]+\.webp)"/g)].map(m => m[1]);
+assert.equal(heroPhotos.length, 4);
+assert.equal(new Set(heroPhotos).size, 4);
+for (const path of heroPhotos) {
+  const bytes = readFileSync(`public${path}`);
+  assert.equal(bytes.subarray(0, 4).toString(), "RIFF");
+  assert.equal(bytes.subarray(8, 12).toString(), "WEBP");
+  assert.ok(bytes.length < 200_000, "optimized, redacted field photo");
+}
+assert.ok(home.includes('src={heroSlide.src}'));
+assert.ok(home.includes('aria-pressed={index === heroSlideIndex}'));
+assert.ok(home.includes('prefers-reduced-motion: reduce'));
+assert.ok(!home.includes('hero-slide-pos-ui.png'));
+assert.ok(home.indexOf('id="seo"') < home.indexOf('id="c20-lite-pos"'));
+assert.ok(home.indexOf('id="c20-lite-pos"') < home.indexOf('<CorporateShowcase />'));
+assert.equal([...home.matchAll(/id="c20-lite-pos"/g)].length, 1);
+for (const path of ["public/home-hero/hero-bg-tech-banner.webp", "public/products/c20-lite-bg.webp", "public/products/c20-lite-device-cutout.webp"]) {
+  assert.equal(readFileSync(path).subarray(8, 12).toString(), "WEBP");
+}
+console.log("PASS: four real field photographs, accessible controls, C20 Lite directly under the company introduction, optimized WebP art.");
