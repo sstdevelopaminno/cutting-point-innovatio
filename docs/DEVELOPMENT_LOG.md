@@ -372,3 +372,8 @@ This file records documentation-first development notes for the Cutting Point Te
 ## 2026-12-23 — Complete the trusted-brand board
 - Added the owner-requested เสาธง ทะเลดอง profile logo as the twelfth customer card, using the verified original PNG. Read-only lookup was limited to the requested store profile; no private identifiers, credentials, customer records, or IT screenshots are included in public content.
 - Retained all eleven existing brand logos, the soft background, static responsive grid, and the existing navigation, portfolio and product functionality. Four columns now fill exactly three rows at desktop widths. Regression checks cover the new PNG and twelve unique source paths.
+
+## 2026-12-23 — Homepage POS poster refresh
+- Replaced the three rotating old images and old background photo only within the "start POS without buying new hardware" section with eight owner-supplied WebP marketing originals. Retained the old files used by other pages, hero, and C20 Lite section; the trusted-brand board remains at 12.
+- Prioritized the Android feature poster, followed by mobile, Windows retail, industry, multi-device, pricing and MarketPOS artwork. Responsive manual navigation, visible thumbnails, uncropped posters and full-size original links let visitors read the detailed promotional images. Localized controls and headings; original supplied artwork remains Thai.
+- Price and package allowances on the two supplied pricing posters matched the live public subscription catalog at verification. Actual pricing links to the current catalog. MarketPOS is explicitly labeled a product brand concept and linked to consultation, not checkout. No changes to products, packages, installers, databases, permissions or backend APIs.

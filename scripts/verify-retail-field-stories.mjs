@@ -75,3 +75,27 @@ const brands = home.slice(home.indexOf('id="our-customers"'), home.indexOf('</se
 assert.ok(brands.includes("grid-cols-2") && brands.includes("sm:grid-cols-3") && brands.includes("lg:grid-cols-4"), "static wrapping logo grid");
 assert.ok(brands.includes("object-contain"));
 console.log("PASS: 12 trusted-brand logos, static responsive grid.");
+
+// Homepage POS introduction: eight owner-supplied posters, no old image carousel.
+const intro = home.slice(home.indexOf('id="main-services"'), home.indexOf('id="features"'));
+const posterShowcase = readFileSync("src/components/sections/PosPosterShowcase.tsx", "utf8");
+const posterFiles = [...posterShowcase.matchAll(/file: "([a-z-]+)"/g)].map(m => m[1]);
+assert.equal(posterFiles.length, 8);
+assert.equal(new Set(posterFiles).size, 8);
+for (const name of posterFiles) {
+  const bytes = readFileSync(`public/product-showcase/posters/${name}.webp`);
+  assert.equal(bytes.subarray(0, 4).toString(), "RIFF");
+  assert.equal(bytes.subarray(8, 12).toString(), "WEBP");
+  assert.ok(bytes.length < 300_000);
+}
+assert.ok(intro.includes("<PosPosterShowcase />"));
+assert.ok(!intro.includes("/hero-slides/12.jpg"));
+assert.ok(!intro.includes("c20-lite-device-cutout.png"));
+assert.ok(!home.includes("product-showcase-stage"));
+assert.ok(posterShowcase.includes("object-contain"));
+assert.ok(posterShowcase.includes("aria-pressed={i === index}"));
+assert.ok(posterShowcase.includes("data-poster-prev") && posterShowcase.includes("data-poster-next"));
+assert.ok(!posterShowcase.includes("setInterval"));
+assert.ok(posterShowcase.includes('pricing: "/packages/pos"'));
+assert.ok(posterShowcase.includes('concept: "/contact"') && posterShowcase.includes("conceptNote"));
+console.log("PASS: eight new POS posters, manual selection, full image fit, current pricing and concept routes.");

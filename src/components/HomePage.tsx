@@ -7,11 +7,12 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLang } from "@/components/LangContext";
 import { getCopy } from "@/lib/i18n";
 import BusinessPartnerSection from "@/components/sections/business-partner-section";
 import CorporateShowcase from "@/components/sections/CorporateShowcase";
+import PosPosterShowcase from "@/components/sections/PosPosterShowcase";
 
 const featureIcons = [ShieldCheck, Sparkles, Award, Layers];
 
@@ -37,42 +38,9 @@ export default function HomePage() {
   const { lang } = useLang();
 
   const copy = getCopy(lang);
-  const [loadedImageMap, setLoadedImageMap] = useState<Record<string, boolean>>({});
   const [heroProductSlideIndex, setHeroProductSlideIndex] = useState(0);
-  const [activeProductIndex, setActiveProductIndex] = useState(0);
   const [c20LiteVisible, setC20LiteVisible] = useState(false);
   const c20LiteRef = useRef<HTMLElement>(null);
-  const markImageLoaded = useCallback((src: string) => {
-    setLoadedImageMap((prev) => (prev[src] ? prev : { ...prev, [src]: true }));
-  }, []);
-  const isImageLoaded = (src: string) => Boolean(loadedImageMap[src]);
-  const productShowcase = useMemo(
-    () =>
-      [
-        {
-          src: "/product-showcase/service-pos.png",
-          titleTh: "CpiPOS ระบบ POS สำหรับ Android",
-          titleEn: "CpiPOS POS for Android",
-          altTh: "CpiPOS ระบบขายหน้าร้านสำหรับอุปกรณ์ Android",
-          altEn: "CpiPOS point-of-sale system for Android devices",
-        },
-        {
-          src: "/home-hero/hero-slide-pos-ui.png",
-          titleTh: "หน้าจอ CpiPOS สำหรับงานหน้าร้าน",
-          titleEn: "CpiPOS front-of-house interface",
-          altTh: "หน้าจอ CpiPOS สำหรับขายสินค้าและจัดการร้าน",
-          altEn: "CpiPOS interface for sales and store operations",
-        },
-        {
-          src: "/products/c20-lite-device-cutout.png",
-          titleTh: "เครื่อง POS เป็นทางเลือกเมื่อร้านต้องการ Hardware เพิ่ม",
-          titleEn: "Optional POS hardware when your store needs dedicated devices",
-          altTh: "เครื่อง POS ทางเลือกสำหรับใช้งานร่วมกับระบบขายหน้าร้าน",
-          altEn: "Optional POS hardware for front-of-house use",
-        },
-      ] as const,
-    []
-  );
   const customerLogoShowcase = useMemo(
     () =>
       [
@@ -168,15 +136,6 @@ export default function HomePage() {
 
     return () => window.clearInterval(timer);
   }, []);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveProductIndex((current) => (current + 1) % productShowcase.length);
-    }, 2800);
-
-    return () => window.clearInterval(timer);
-  }, [productShowcase.length]);
-
   useEffect(() => {
     const node = c20LiteRef.current;
     if (!node) return;
@@ -730,92 +689,23 @@ const seoContent = useMemo(
           </div>
         </section>
 
-        <section id="main-services" className="relative isolate overflow-hidden bg-gradient-to-b from-white via-slate-50 to-white py-20">
-          <Image
-            src="/hero-slides/12.jpg"
-            alt=""
-            fill
-            className="-z-10 object-cover opacity-[0.08]"
-            sizes="100vw"
-            aria-hidden="true"
-          />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.94),rgba(248,250,252,0.86)_45%,rgba(255,255,255,0.97))]" />
+        <section id="main-services" className="relative isolate overflow-hidden border-y border-blue-100 bg-gradient-to-b from-white via-blue-50/70 to-white py-16 sm:py-20">
           <div className="mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto mb-10 max-w-3xl text-center">
-              <p className={eyebrowClass}>{lang === "th" ? "CpiPOS สำหรับธุรกิจหน้าร้าน" : "CpiPOS for Front-of-House Operations"}</p>
+            <div className="mx-auto mb-9 max-w-3xl text-center sm:mb-12">
+              <p className={eyebrowClass}>{lang === "th" ? "CpiPOS สำหรับธุรกิจหน้าร้าน" : lang === "lo" ? "CpiPOS ສຳລັບທຸລະກິດໜ້າຮ້ານ" : "CpiPOS for Front-of-House Operations"}</p>
               <h2 className="mt-3 font-[var(--font-heading)] text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
-                {lang === "th" ? "เริ่มใช้ POS โดยไม่ต้องซื้อเครื่องใหม่ก่อน" : "Start POS without buying new hardware first"}
+                {lang === "th" ? "เริ่มใช้ POS โดยไม่ต้องซื้อเครื่องใหม่ก่อน" : lang === "lo" ? "ເລີ່ມໃຊ້ POS ໂດຍບໍ່ຕ້ອງຊື້ເຄື່ອງໃໝ່ກ່ອນ" : "Start POS without buying new hardware first"}
               </h2>
-              <p className="mt-3 text-slate-600">
+              <p className="mt-3 leading-7 text-slate-600">
                 {lang === "th"
-                  ? "ใช้ CpiPOS บนอุปกรณ์ Android ที่รองรับ แล้วค่อยเลือก Hardware เพิ่มเมื่อร้านต้องการ"
-                  : "Use CpiPOS on a compatible Android device, then add dedicated hardware later if your store needs it."}
+                  ? "ใช้ CpiPOS บนอุปกรณ์ Android หรือคอมพิวเตอร์ Windows ที่รองรับ แล้วค่อยเลือก Hardware เพิ่มเมื่อร้านต้องการ"
+                  : lang === "lo"
+                    ? "ໃຊ້ CpiPOS ກັບ Android ຫຼື Windows ທີ່ຮອງຮັບ ແລ້ວເພີ່ມອຸປະກອນເມື່ອຕ້ອງການ"
+                    : "Use CpiPOS on compatible Android or Windows devices, then add dedicated hardware when your store needs it."}
               </p>
             </div>
 
-            <div className="relative mx-auto mt-12 h-[min(96vw,800px)] min-h-[440px] w-full overflow-hidden md:h-[830px]">
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent" />
-              <div className="product-showcase-stage relative h-full">
-                {productShowcase.map((item, index) => {
-                  const rawOffset = index - activeProductIndex;
-                  const half = productShowcase.length / 2;
-                  const offset =
-                    rawOffset > half
-                      ? rawOffset - productShowcase.length
-                      : rawOffset < -half
-                        ? rawOffset + productShowcase.length
-                        : rawOffset;
-                  const distance = Math.abs(offset);
-                  const isActive = offset === 0;
-                  const isVisible = distance <= 2;
-                  const shift = offset * 360;
-                  const depth = isActive ? 110 : -distance * 95;
-                  const rotate = offset * -16;
-                  const scale = isActive ? 1 : 0.82 - Math.min(distance * 0.05, 0.12);
-                  const title = lang === "th" ? item.titleTh : item.titleEn;
-
-                  return (
-                    <button
-                      key={item.src}
-                      type="button"
-                      onClick={() => setActiveProductIndex(index)}
-                      className={`absolute left-1/2 top-0 flex h-[min(92vw,760px)] w-[min(92vw,760px)] overflow-hidden rounded-[8px] bg-transparent transition duration-700 ${
-                        !isVisible
-                          ? "pointer-events-none opacity-0"
-                          : isActive
-                            ? "opacity-100 shadow-[0_28px_80px_rgba(14,116,144,0.18)]"
-                            : "opacity-30 shadow-[0_18px_55px_rgba(15,23,42,0.10)] saturate-75"
-                      }`}
-                      style={{
-                        zIndex: 20 - distance,
-                        transform: `translateX(calc(-50% + ${shift}px)) translateZ(${depth}px) rotateY(${rotate}deg) scale(${scale})`,
-                      }}
-                      aria-label={title}
-                    >
-                      <div className="relative h-full w-full overflow-hidden bg-transparent">
-                        {!isImageLoaded(item.src) ? (
-                          <div className="absolute inset-0 animate-pulse bg-slate-200/80" />
-                        ) : null}
-                        <Image
-                          src={item.src}
-                          alt={lang === "th" ? item.altTh : item.altEn}
-                          width={1254}
-                          height={1254}
-                          className={`h-full w-full object-contain transition duration-700 ${
-                            isImageLoaded(item.src) ? "opacity-100" : "opacity-0"
-                          }`}
-                          loading={index === 0 ? "eager" : "lazy"}
-                          fetchPriority={index === 0 ? "high" : "low"}
-                          sizes="(max-width: 768px) 92vw, 760px"
-                          onLoad={() => markImageLoaded(item.src)}
-                        />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
+            <PosPosterShowcase />
           </div>
         </section>
 
@@ -1275,12 +1165,6 @@ const seoContent = useMemo(
             transform: translateY(-14px) rotate(1deg);
           }
         }
-
-        .product-showcase-stage {
-          perspective: 1400px;
-          transform-style: preserve-3d;
-        }
-
 
         .c20-copy {
           opacity: 0;
