@@ -116,18 +116,33 @@ export default function HomePage() {
       altTh: "โลโก้ลูกค้า 8",
       altEn: "Customer logo 8",
     },
+    {
+      src: "/customer-logos/suphalak.webp",
+      altTh: "บริษัท ศุภลักษณ์ 1985 จำกัด",
+      altEn: "SUPHALAK 1985 CO., LTD.",
+    },
+    {
+      src: "/customer-logos/dada.webp",
+      altTh: "ดาด้า แคมป์ปิ้ง",
+      altEn: "DADA CAMPPING",
+    },
+    {
+      src: "/customer-logos/svipa.webp",
+      altTh: "บริษัท ส.วิพา รีไซเคิล จำกัด",
+      altEn: "S. VIPA RECYCLING CO., LTD.",
+    },
       ] as const,
     []
   );
 
 
-  const customerSectionEyebrow = lang === "th" ? "ลูกค้าของเรา" : "Our customers";
+  const customerSectionEyebrow = lang === "th" ? "ลูกค้าของเรา" : lang === "lo" ? "ລູກຄ້າຂອງເຮົາ" : "Our customers";
   const customerSectionTitle =
-    lang === "th" ? "แบรนด์ที่ไว้วางใจเรา" : "Trusted by Leading Brands";
+    lang === "th" ? "แบรนด์ที่ไว้วางใจเรา" : lang === "lo" ? "ແບຣນທີ່ໄວ້ວາງໃຈເຮົາ" : "Trusted by Leading Brands";
   const customerSectionSubtitle =
     lang === "th"
       ? "พันธมิตรและลูกค้าจากหลากหลายธุรกิจ ที่ร่วมเติบโตไปกับ CUTTING POINT INNOVATION"
-      : "Partners and clients across industries who trust CUTTING POINT INNOVATION.";
+      : lang === "lo" ? "ຄູ່ຮ່ວມງານແລະລູກຄ້າຈາກຫຼາຍທຸລະກິດ ທີ່ເຕີບໂຕໄປກັບ CUTTING POINT INNOVATION" : "Partners and clients across industries who trust CUTTING POINT INNOVATION.";
   const uniqueCustomerLogoShowcase = useMemo(
     () =>
       customerLogoShowcase.filter(
@@ -878,47 +893,39 @@ const seoContent = useMemo(
           </div>
         </section>
         */}
-        <section id="our-customers" className="relative overflow-hidden bg-slate-950 py-20 text-white">
-          <div className="pointer-events-none absolute -left-24 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-cyan-500/20 blur-3xl" />
-          <div className="pointer-events-none absolute -right-20 top-8 h-56 w-56 rounded-full bg-blue-500/20 blur-3xl" />
-          <div className="relative mx-auto w-full max-w-6xl px-6">
+        <section id="our-customers" aria-labelledby="customer-brands-heading" className="border-y border-slate-200 bg-gradient-to-b from-[#f0f5fa] via-[#f8fafc] to-[#edf3f9] py-14 sm:py-20">
+          <div className="mx-auto w-full max-w-6xl px-5 sm:px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-cyan-200">
+              <p className="text-xs font-semibold tracking-[0.12em] text-blue-700">
                 {customerSectionEyebrow}
               </p>
-              <h2 className="mt-3 font-[var(--font-heading)] text-3xl font-semibold tracking-tight text-white md:text-4xl">
+              <h2 id="customer-brands-heading" className="mt-3 font-[var(--font-heading)] text-3xl font-semibold tracking-tight text-slate-950 md:text-4xl">
                 {customerSectionTitle}
               </h2>
-              <p className="mt-3 text-sm text-slate-300 md:text-base">{customerSectionSubtitle}</p>
+              <p className="mt-3 text-sm leading-7 text-slate-600 md:text-base">{customerSectionSubtitle}</p>
             </div>
 
-            <div className="mt-10 overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-4 md:p-6">
-              <div className="customers-logo-track flex w-max items-center gap-4 md:gap-6">
-                {uniqueCustomerLogoShowcase.map((logo) => (
-                  <div
-                    key={logo.src}
-                    className="h-28 w-52 overflow-hidden rounded-2xl border border-white/10 bg-white p-2 shadow-lg md:h-32 md:w-56 md:p-3"
-                  >
-                    {!isImageLoaded(logo.src) ? (
-                      <div className="h-full w-full animate-pulse bg-slate-200/70" />
-                    ) : null}
+            <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+              {uniqueCustomerLogoShowcase.map((logo) => (
+                <li
+                  key={logo.src}
+                  className="flex min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4"
+                >
+                  <div className="flex h-28 w-full items-center justify-center sm:h-32 lg:h-36">
                     <Image
                       src={logo.src}
                       alt={lang === "th" ? logo.altTh : logo.altEn}
                       width={260}
-                      height={140}
-                      unoptimized
+                      height={260}
+                      unoptimized={!logo.src.startsWith("/customer-logos/")}
+                      sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 42vw"
                       loading="lazy"
-                      fetchPriority="low"
-                      className={`h-full w-full object-contain transition-opacity duration-300 ${
-                        isImageLoaded(logo.src) ? "opacity-100" : "opacity-0"
-                      }`}
-                      onLoad={() => markImageLoaded(logo.src)}
+                      className="h-full w-full object-contain"
                     />
                   </div>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -1245,15 +1252,6 @@ const seoContent = useMemo(
         </section>
       </main>
       <style>{`
-        @keyframes customers-pan {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-18%);
-          }
-        }
-
         .hero-product-float {
           will-change: opacity, transform;
         }
@@ -1271,11 +1269,6 @@ const seoContent = useMemo(
           50% {
             transform: translateY(-14px) rotate(1deg);
           }
-        }
-
-        .customers-logo-track {
-          animation: customers-pan 18s ease-in-out infinite alternate;
-          will-change: transform;
         }
 
         .product-showcase-stage {
@@ -1368,10 +1361,6 @@ const seoContent = useMemo(
 
 
         @media (max-width: 768px) {
-          .customers-logo-track {
-            animation-duration: 14s;
-          }
-
           #c20-lite-pos[data-c20-active="true"] .c20-device {
             animation: c20-device-pop 880ms cubic-bezier(0.18, 0.9, 0.24, 1) forwards;
           }
