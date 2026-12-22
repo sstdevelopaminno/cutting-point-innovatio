@@ -2,6 +2,7 @@
 import {
   Award,
   Layers,
+  ExternalLink,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -611,6 +612,33 @@ const seoContent = useMemo(
               </div>
             ))}
           </div>
+        </section>
+        <section
+          id="custom-installation-banner"
+          className="custom-installation-banner"
+          aria-label={lang === "th" ? "บริการติดตั้ง CpiPOS ลงข้อมูลสินค้าและจัดสต็อก" : lang === "lo" ? "ບໍລິການຕິດຕັ້ງ CpiPOS ແລະຈັດການສະຕັອກ" : "CpiPOS installation, product setup and inventory services"}
+        >
+          <a
+            href="/home-hero/custom-installation-banner.webp"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="custom-installation-banner-link"
+            aria-label={lang === "th" ? "เปิดภาพบริการ CpiPOS ขนาดเต็มในแท็บใหม่" : lang === "lo" ? "ເປີດຮູບບໍລິການ CpiPOS ຂະໜາດເຕັມ" : "Open full-size CpiPOS service artwork in a new tab"}
+          >
+            <Image
+              src="/home-hero/custom-installation-banner.webp"
+              alt={lang === "th" ? "CpiPOS บริการติดตั้งระบบ ลงข้อมูลสินค้า จัดหมวดหมู่ จัดสต็อกเริ่มต้น ตั้งค่าขายปลีกและขายส่ง อบรมพนักงาน และปรับแต่งระบบ Custom สำหรับร้านค้า" : lang === "lo" ? "CpiPOS ຕິດຕັ້ງລະບົບ ລົງຂໍ້ມູນສິນຄ້າ ຈັດການສະຕັອກ ແລະອົບຮົມພະນັກງານ" : "CpiPOS installation, product data, categories, initial inventory, retail and wholesale settings, staff training and custom configuration"}
+              width={1536}
+              height={864}
+              loading="lazy"
+              unoptimized
+              className="block h-auto w-full"
+            />
+            <span className="flex min-h-11 items-center justify-center gap-2 bg-white px-4 py-2 text-sm font-semibold text-blue-800 lg:hidden">
+              <ExternalLink size={15} aria-hidden="true" />
+              {lang === "th" ? "แตะเพื่อขยายภาพ" : lang === "lo" ? "ແຕະເພື່ອຂະຫຍາຍຮູບ" : "Tap to enlarge"}
+            </span>
+          </a>
         </section>
         <section
           ref={c20LiteRef}

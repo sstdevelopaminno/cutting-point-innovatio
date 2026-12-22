@@ -143,3 +143,30 @@ body::-webkit-scrollbar,
 @media (prefers-reduced-motion: reduce) {
   .hero-field-image { animation: none; }
 }
+
+/* Full-width service artwork sits between the company intro and C20 Lite.
+   Keep all text in the supplied poster visible; blend the surrounding strip,
+   not the artwork itself. */
+.custom-installation-banner {
+  position: relative;
+  background: linear-gradient(to bottom, #fff 0%, #f1faff 55%, #e6f6ff 96%, #fff 100%);
+}
+.custom-installation-banner-link {
+  display: block;
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  background: #fff;
+  cursor: zoom-in;
+}
+.custom-installation-banner-link:focus-visible {
+  outline: 3px solid #1689dd;
+  outline-offset: -3px;
+}
+.custom-installation-banner::after {
+  content: "";
+  display: block;
+  height: clamp(12px, 2vw, 32px);
+  background: linear-gradient(to bottom, #e5f5ff, #fff);
+  pointer-events: none;
+}
