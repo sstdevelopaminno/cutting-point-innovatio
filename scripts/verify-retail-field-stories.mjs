@@ -50,3 +50,20 @@ assert.ok(navbar.includes('className={ctaClass} aria-label='));
 assert.ok(!navbar.includes('<span className="hidden md:inline">{cta}</span>'), "top phone CTA is icon-only");
 assert.ok(navbar.includes('whitespace-nowrap text-sm font-medium text-slate-100'));
 console.log("PASS: company introduction placement and compact top phone CTA.");
+
+// Trusted-brand grid: preserve all eight legacy URLs and add three unique original logos.
+const brandBlock = home.slice(home.indexOf('const customerLogoShowcase'), home.indexOf('const customerSectionEyebrow'));
+assert.equal([...brandBlock.matchAll(/storage\/v1\/object\/public\/SST%20Our%20customer%20logo\//g)].length, 8);
+for (const name of ["suphalak", "dada", "svipa"]) {
+  const file = `public/customer-logos/${name}.webp`;
+  assert.ok(brandBlock.includes(`/customer-logos/${name}.webp`));
+  const bytes = readFileSync(file);
+  assert.equal(bytes.subarray(0, 4).toString(), "RIFF");
+  assert.equal(bytes.subarray(8, 12).toString(), "WEBP");
+}
+assert.ok(!home.includes("customers-logo-track"));
+assert.ok(!home.includes("@keyframes customers-pan"));
+const brands = home.slice(home.indexOf('id="our-customers"'), home.indexOf('</section>', home.indexOf('id="our-customers"')));
+assert.ok(brands.includes("grid-cols-2") && brands.includes("sm:grid-cols-3") && brands.includes("lg:grid-cols-4"), "static wrapping logo grid");
+assert.ok(brands.includes("object-contain"));
+console.log("PASS: 11 trusted-brand logos, static responsive grid.");
