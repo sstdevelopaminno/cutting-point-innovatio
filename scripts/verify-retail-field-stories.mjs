@@ -51,7 +51,7 @@ assert.ok(!navbar.includes('<span className="hidden md:inline">{cta}</span>'), "
 assert.ok(navbar.includes('whitespace-nowrap text-sm font-medium text-slate-100'));
 console.log("PASS: company introduction placement and compact top phone CTA.");
 
-// Trusted-brand grid: preserve all eight legacy URLs and add three unique original logos.
+// Trusted-brand grid: preserve all eight legacy URLs and four unique original logos.
 const brandBlock = home.slice(home.indexOf('const customerLogoShowcase'), home.indexOf('const customerSectionEyebrow'));
 assert.equal([...brandBlock.matchAll(/storage\/v1\/object\/public\/SST%20Our%20customer%20logo\//g)].length, 8);
 for (const name of ["suphalak", "dada", "svipa"]) {
@@ -61,9 +61,17 @@ for (const name of ["suphalak", "dada", "svipa"]) {
   assert.equal(bytes.subarray(0, 4).toString(), "RIFF");
   assert.equal(bytes.subarray(8, 12).toString(), "WEBP");
 }
+const additionalBrand = "/customer-logos/sao-thong-talay-dong.png";
+assert.ok(brandBlock.includes(additionalBrand));
+assert.ok(brandBlock.includes('altTh: "เสาธง ทะเลดอง"'));
+const png = readFileSync(`public${additionalBrand}`);
+assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+const logoPaths = [...brandBlock.matchAll(/src: "([^"]+)"/g)].map((m) => m[1]);
+assert.equal(logoPaths.length, 12, "twelve trusted-brand cards");
+assert.equal(new Set(logoPaths).size, 12, "unique trusted-brand cards");
 assert.ok(!home.includes("customers-logo-track"));
 assert.ok(!home.includes("@keyframes customers-pan"));
 const brands = home.slice(home.indexOf('id="our-customers"'), home.indexOf('</section>', home.indexOf('id="our-customers"')));
 assert.ok(brands.includes("grid-cols-2") && brands.includes("sm:grid-cols-3") && brands.includes("lg:grid-cols-4"), "static wrapping logo grid");
 assert.ok(brands.includes("object-contain"));
-console.log("PASS: 11 trusted-brand logos, static responsive grid.");
+console.log("PASS: 12 trusted-brand logos, static responsive grid.");
