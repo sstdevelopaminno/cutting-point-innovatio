@@ -85,13 +85,13 @@ export default function CorporateShowcase() {
           </div>
           <Link href="/pos-installations#latest-fieldwork" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">{t.album}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
-        <div className="mt-8 grid gap-3 lg:grid-cols-[1.45fr_1fr] lg:grid-rows-2">
+        <div className="mt-8 grid grid-cols-1 gap-3 lg:grid-cols-[1.45fr_1fr] lg:grid-rows-2">
           {featuredRetailPhotos.map((photo, index) => (
-            <Link key={photo.src} href="/pos-installations#latest-fieldwork" className={`group relative isolate block min-h-52 overflow-hidden rounded-2xl bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${index === 0 ? "aspect-[16/10] sm:aspect-[16/9] lg:row-span-2 lg:aspect-auto" : "aspect-[16/8] lg:aspect-auto"}`}>
+            <Link key={photo.src} href="/pos-installations#latest-fieldwork" className={`group relative isolate block w-full min-w-0 min-h-52 overflow-hidden rounded-2xl bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${index === 0 ? "aspect-[16/10] sm:aspect-[16/9] lg:row-span-2 lg:aspect-auto" : "aspect-[16/8] lg:aspect-auto"}`}>
               <Image src={photo.src} alt={photo.caption[lang]} fill sizes={index === 0 ? "(min-width: 1024px) 58vw, 95vw" : "(min-width: 1024px) 38vw, 95vw"} className="object-cover transition duration-500 motion-safe:group-hover:scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/10 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4 sm:p-6">
-                <h3 className={`max-w-[90%] font-bold leading-snug text-white ${index === 0 ? "text-xl sm:text-2xl" : "text-base sm:text-lg"}`}>{photo.caption[lang]}</h3>
+                <h3 className={`min-w-0 font-bold leading-snug text-white ${index === 0 ? "text-xl sm:text-2xl" : "text-base sm:text-lg"}`}>{photo.caption[lang]}</h3>
                 <ArrowUpRight className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
               </div>
             </Link>
